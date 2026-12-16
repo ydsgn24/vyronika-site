@@ -313,16 +313,14 @@
     return y;
   }
 
+  let shift = 0; // на сколько содержимое блока поднято навстречу ступеням (px макета)
+
   function blend() {
-    const vh = window.innerHeight;
+    // Стабильная высота экрана (без прыжков от панелей Safari) — её считает скрипт в <head>.
+    const vh = window.__vh || window.innerHeight;
     const top = section.getBoundingClientRect().top;
     stage.style.setProperty('--glow', smooth(clamp01(1 - top / (vh * 0.3))).toFixed(4));
-    // Содержимое зелёного блока проявляется, когда ступени почти закрыли About.
-    // Начинается, как только зелёный блок показался снизу, и заканчивается на 30% высоты экрана.
-    const enter = smooth(clamp01((vh - top) / (vh * 0.7)));
-    stage.style.setProperty('--enter', enter.toFixed(4));
-    if (enter > 0.1) label.classList.add('is-visible');
-    if (!stairs || !cols.length) return;
+    if (!stairs || !cols.length) { place(vh, top); return; }
 
     // Начинаем, когда низ About на нижней кромке экрана; заканчиваем, когда зелёный блок на 25% высоты.
     const p = clamp01((vh - top) / (vh * 0.75));
@@ -340,6 +338,28 @@
       for (const s of c.stats) s.style.transform = push ? `translateY(${(-push).toFixed(1)}px)` : '';
     });
     for (const el of lifted) el.style.transform = maxPush ? `translateY(${(-maxPush).toFixed(1)}px)` : '';
+    place(vh, top);
+  }
+
+  // Заголовок блока встаёт на 100px ниже линии, где фон целиком стал зелёным (верх самой низкой ступени),
+  // и проявляется вместе с содержимым уже во время перехода.
+  function place(vh, top) {
+    const box = about.getBoundingClientRect();
+    const z = box.width / about.offsetWidth || 1;
+    let lift = 0;
+    if (cols.length) {
+      const minH = Math.min(...cols.map((c) => parseFloat(c.el.style.height) || 0));
+      const line = box.bottom - minH * z; // экранные px
+      const labelTop = label.getBoundingClientRect().top + shift * z; // без текущего подъёма
+      // Не выше верха экрана: когда бежевого уже не видно, блок просто стоит на весь экран.
+      lift = Math.max(0, Math.min(top, labelTop - (line + 100 * z))) / z;
+    }
+    shift = lift;
+    stage.style.transform = lift ? `translateY(${(-lift).toFixed(1)}px)` : '';
+    const labelNow = label.getBoundingClientRect().top;
+    const enter = smooth(clamp01((vh - labelNow) / (vh * 0.35)));
+    stage.style.setProperty('--enter', enter.toFixed(4));
+    if (enter > 0.1) label.classList.add('is-visible');
   }
 
   window.addEventListener('scroll', blend, { passive: true });

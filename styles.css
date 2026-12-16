@@ -22,6 +22,7 @@
 
 html, body { margin: 0; }
 
+html { background: var(--racing-green); } /* под последним (зелёным) блоком и при «отскоке» — без бежевой полосы */
 body {
   background: var(--linen);
   color: var(--racing-green);
@@ -375,6 +376,7 @@ a { color: inherit; text-decoration: none; }
 
 .ventures {
   position: relative;
+  z-index: 2; /* при подъезде контент блока заходит на зелёные ступени About */
   /* Десктоп: один экран; бренды листаются колёсиком мыши над колесом слева */
   height: 100vh;
   height: 100svh;
