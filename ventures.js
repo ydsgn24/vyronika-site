@@ -69,13 +69,13 @@
     const maxW = Math.max(...base);
     const itemH = items[0].el.offsetHeight;
     if (mobile) {
-      // Постоянный центр: выбранное название стоит по центру экрана (каждый пункт центрируется по своей ширине),
-      // видно по 3–4 пункта в каждую сторону.
+      // Колесо — в левой части экрана (левая половина крутит бренды, правая листает страницу),
+      // постоянный центр, видно по 3–4 пункта в каждую сторону.
       const R = 360;
       const step = 7.5;
       const scale = 1.3;
       const maxDeg = Math.min(30, (Math.asin(Math.min(1, (H / 2) / R)) * 180) / Math.PI);
-      geo = { mobile, R, step, cx: W / 2 - R, cy: H / 2, itemH, scale, maxDeg, centered: true };
+      geo = { mobile, R, step, cx: 52 - R, cy: H / 2, itemH, scale, maxDeg }; // 52: крайние пункты дуги не упираются в край экрана
     } else {
       const scale = 22 / 15;
       const R = Math.max(360, H * 0.56);
@@ -202,12 +202,12 @@
     if (geo.mobile || e.ctrlKey) return;
     const panelLeft = panel.getBoundingClientRect().left;
     if (e.clientX >= panelLeft - 24) return;
-    const top = section.getBoundingClientRect().top;
-    if (Math.abs(top) > window.innerHeight * 0.35) return; // блок далеко — обычная прокрутка страницы
-    if (Math.abs(top) > 2) {
+    const top = blockTop();
+    if (top > window.innerHeight * 0.35) return; // блок далеко — обычная прокрутка страницы
+    if (-top > REST) return; // блок уже уходит под шторку — листаем страницу
+    if (top > 2) {
       // Блок подъезжает: доводим его ровно до верха экрана, колесо пока не крутим.
-      const towards = (e.deltaY > 0 && top > 0) || (e.deltaY < 0 && top < 0);
-      if (!towards) return;
+      if (e.deltaY <= 0) return;
       e.preventDefault();
       if (!aligning) {
         aligning = true;
@@ -255,8 +255,10 @@
   let drag = null;
   wheel.addEventListener('touchstart', (e) => {
     if (!geo.mobile || e.touches.length !== 1) return;
-    // Крутим колесо, только когда блок встал на весь экран; пока он подъезжает — палец листает страницу.
+    // Крутим колесо, только когда блок встал на весь экран и палец в левой части;
+    // справа (и пока блок подъезжает) палец листает страницу.
     if (!wheel.classList.contains('is-locked')) return;
+    if (e.touches[0].clientX > window.innerWidth * 0.6) return;
     const y = e.touches[0].clientY;
     drag = { y0: y, p0: pos, y, t: performance.now(), v: 0, moved: false };
   }, { passive: true });
@@ -329,8 +331,35 @@
     return y;
   }
 
+  // Прилипание и уход блока (px макета): OV — насколько блок начинается выше конца About,
+  // REST — участок, где блок стоит на месте и колесо крутится, EXIT — путь бежевой шторки.
+  let OV = 0;
+  let REST = 0; // экранные px (для колёсика мыши)
+  let restL = 0;
+  let exitL = 0;
+  let stageH = 0;
+  const zoomNow = () => (mobileMq.matches ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mz')) || 1) : 1);
+  const blockTop = () => section.getBoundingClientRect().top + OV * zoomNow();
+  const cover = section.querySelector('.ventures__cover');
+  const riders = [label, wheel, numEl, panel];
+  let riderBase = riders.map(() => ''); // собственный transform из CSS (панель на десктопе центрируется сдвигом)
+
   function buildStairs() {
-    labelOff = layoutTop(label, section);
+    const z0 = zoomNow();
+    const vhL = (window.__vh || window.innerHeight) / z0;
+    OV = Math.round(vhL);
+    restL = Math.round(vhL * 0.3);
+    exitL = Math.round(vhL * 0.9);
+    REST = restL * z0;
+    section.style.setProperty('--ov', `${OV}px`);
+    section.style.setProperty('--exit', `${restL + exitL}px`);
+    stageH = stage.offsetHeight;
+    labelOff = layoutTop(label, stage);
+    riderBase = riders.map((el) => {
+      setTf(el, '');
+      const t = getComputedStyle(el).transform;
+      return t && t !== 'none' ? t : '';
+    });
     if (!stairs) return;
     statItems.forEach((el) => setTf(el, ''));
     H = about.offsetHeight;
@@ -366,7 +395,7 @@
     return x;
   }
 
-  // Прогресс сглаживается по кадрам: скролл на телефоне приходит рывками, а ступени едут плавно.
+  // Переход считается раз за кадр (requestAnimationFrame) по положению скролла.
   let shown = -1;
   let sraf = 0;
   const vhNow = () => window.__vh || window.innerHeight;
@@ -374,13 +403,14 @@
   function frame() {
     sraf = 0;
     const vh = vhNow();
-    const top = section.getBoundingClientRect().top; // единственное измерение за кадр
+    const sr = section.getBoundingClientRect(); // единственное измерение за кадр
+    const top = sr.top + OV * zoomNow(); // верх блока «как раньше» — там, где кончается About
     // Начинаем, когда низ About на нижней кромке экрана; заканчиваем, когда зелёный блок дошёл до верха.
     const p = clamp01((vh - top) / vh);
-    shown = shown < 0 || reduceMotion ? p : shown + (p - shown) * 0.22;
-    if (Math.abs(p - shown) < 0.0005) shown = p;
-    draw(vh, top, shown);
-    if (shown !== p) sraf = requestAnimationFrame(frame);
+    // Без сглаживания: ступени, цифры и блок идут строго за скроллом, иначе блок
+    // прыгает вместе со страницей и потом догоняет ступени — это и была «тряска».
+    shown = p;
+    draw(vh, top, p, sr);
   }
 
   // Пишем в DOM только изменившиеся значения: переменные на .ventures__stage пересчитывают стили
@@ -399,9 +429,8 @@
     el.style.transform = v;
   }
 
-  function draw(vh, top, p) {
-    const z = mobileMq.matches ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mz')) || 1) : 1;
-    setVar(stage, '--glow', smooth(clamp01(1 - top / (vh * 0.3))).toFixed(3));
+  function draw(vh, top, p, sr) {
+    const z = zoomNow();
     // Ступени растут на высоту экрана, а не всего About: на мобайле About втрое выше экрана,
     // и полный рост превращал переход в рывок. Выше экрана закрывать нечего.
     const Hmax = Math.min(H, vh / z);
@@ -425,12 +454,25 @@
     // в начале перехода, наоборот, опускаем, чтобы отступ от линии был не меньше 100px.
     let lift = 0;
     if (stairs && cols.length) lift = Math.max(-vh / z, Math.min(Math.max(0, top / z), labelOff + minH - 100));
-    setTf(stage, lift ? `translate3d(0, ${(-lift).toFixed(1)}px, 0)` : '');
-    const labelNow = top + (labelOff - lift) * z;
+    // Где блок должен стоять (экранные px) и где его держит sticky; разницу добираем сдвигом.
+    // Когда блок у верха, разница = 0: держит браузер, скрипт не двигает — нет тряски.
+    const natural = Math.min(Math.max(0, sr.top), sr.bottom - stageH * z);
+    const want = top > 0 ? top - lift * z : natural;
+    const shiftL = (want - natural) / z;
+    setTf(stage, Math.abs(shiftL) > 0.05 ? `translate3d(0, ${shiftL.toFixed(1)}px, 0)` : '');
+    // Уход: бежевая шторка поднимается одним уровнем, содержимое уезжает вверх вместе с ней.
+    const e = top > 0 ? 0 : smooth(clamp01((-top / z - restL) / exitL));
+    const ch = e * stageH;
+    setTf(cover, `translate3d(0, ${(stageH - ch).toFixed(1)}px, 0)`);
+    const ride = e ? `translate3d(0, ${(-ch * 0.6).toFixed(1)}px, 0)` : '';
+    riders.forEach((r, k) => setTf(r, `${riderBase[k]} ${ride}`.trim()));
+    const labelNow = want + labelOff * z;
     const enter = smooth(clamp01((vh - labelNow) / (vh * 0.35)));
     setVar(stage, '--enter', enter.toFixed(3));
+    // Градиенты и зерно проявляются вместе с содержимым, а не включаются в конце перехода.
+    setVar(stage, '--glow', smooth(clamp01((vh - labelNow) / (vh * 0.6))).toFixed(3));
     // Колесо ловит палец, когда сам блок (с учётом подъёма) стоит у верха экрана и полностью проявился.
-    wheel.classList.toggle('is-locked', mobileMq.matches && top - lift * z <= 2 && enter > 0.98);
+    wheel.classList.toggle('is-locked', mobileMq.matches && top <= 2 && -top <= REST && enter > 0.98);
     if (enter > 0.1) label.classList.add('is-visible');
   }
 

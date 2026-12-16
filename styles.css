@@ -22,7 +22,6 @@
 
 html, body { margin: 0; }
 
-html { background: var(--racing-green); } /* под последним (зелёным) блоком и при «отскоке» — без бежевой полосы */
 body {
   background: var(--linen);
   color: var(--racing-green);
@@ -377,12 +376,30 @@ a { color: inherit; text-decoration: none; }
 .ventures {
   position: relative;
   z-index: 2; /* при подъезде контент блока заходит на зелёные ступени About */
-  /* Десктоп: один экран; бренды листаются колёсиком мыши над колесом слева */
+  /* Блок начинается на --ov выше конца About (там прозрачный), чтобы экран прилипал к верху
+     средствами браузера (sticky), без подтягивания скриптом; --exit — путь, на котором
+     бежевая шторка закрывает блок. Значения задаёт ventures.js. */
+  margin-top: calc(-1 * var(--ov, 0px));
+  height: calc(var(--ov, 0px) + max(640px, 100svh) + var(--exit, 0px));
+  pointer-events: none;
+  color: var(--linen);
+}
+.ventures__stage { pointer-events: auto; }
+
+/* Бежевая шторка: поднимается снизу одним уровнем и закрывает зелёный блок */
+.ventures__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--linen);
+  transform: translate3d(0, 100%, 0);
+  pointer-events: none;
+}
+
+.after {
   height: 100vh;
   height: 100svh;
-  min-height: 640px;
-  background: var(--racing-green);
-  color: var(--linen);
+  background: var(--linen);
 }
 
 .ventures__stage {
@@ -669,16 +686,19 @@ html.menu-open { overflow: hidden; }
   /* Масштаб макета 390 под ширину экрана (--mz задаёт скрипт в <head>) */
   body { zoom: var(--mz, 1); }
 
-  .hero { aspect-ratio: auto; height: min(844px, calc(var(--hero-h, 820px) + 24px)); min-height: 600px; } /* чуть выше видимой части, кнопка всё равно на первом экране */
+  /* Первый экран выше видимой части: фото уходит под панель Safari, а кнопка остаётся на экране
+     (нижний отступ контента растёт на столько же) */
+  .hero { aspect-ratio: auto; height: min(900px, calc(var(--hero-h, 820px) + 80px)); min-height: 640px; }
   .hero__media img { object-fit: cover; }
 
   /* Фото в макете: 753×1131 при сдвиге −167/−287 на ширине 390 */
   .hero__media {
     inset: auto;
-    left: -167px;
-    top: -287px;
-    width: 753px;
-    height: 1131px;
+    /* чуть крупнее макета (×1.08), центр кадра на месте */
+    left: -197px;
+    top: -332px;
+    width: 813px;
+    height: 1221px;
   }
 
   .hero__media::after {
@@ -698,7 +718,7 @@ html.menu-open { overflow: hidden; }
     display: flex;
     flex-direction: column;
     gap: 5px;
-    padding: 0 16px 31px;
+    padding: 0 16px calc(31px + max(0px, max(640px, min(900px, var(--hero-h, 820px) + 80px)) - var(--hero-h, 820px)));
   }
 
   .hero__name {
@@ -788,9 +808,11 @@ html.menu-open { overflow: hidden; }
   }
 
   /* Global Ventures на мобайле: блок на весь экран — заголовок сверху, колесо в середине, карточка внизу */
-  .ventures { height: auto; min-height: 0; }
+  .ventures { height: calc(var(--ov, 0px) + max(600px, var(--svh-h, 760px)) + var(--exit, 0px)); min-height: 0; }
+  .after { height: var(--svh-h, 760px); }
   .ventures__stage {
-    position: relative;
+    position: sticky;
+    top: 0;
     display: flex;
     flex-direction: column;
     /* По малой высоте экрана (панели Safari развёрнуты): весь блок виден всегда,
@@ -811,7 +833,6 @@ html.menu-open { overflow: hidden; }
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
   }
-  .wheel.is-locked { touch-action: none; } /* блок на весь экран — колесо крутится пальцем */
   .wheel__item { height: 24px; font-size: 15px; line-height: 24px; letter-spacing: -0.15px; }
   .ventures__panel {
     position: relative;
@@ -834,6 +855,17 @@ html.menu-open { overflow: hidden; }
   .menu__link { font-size: 34px; gap: 12px; }
   .menu__bottom { padding-right: 6px; }
   .menu__cta { width: 100%; justify-content: space-between; }
+}
+
+/* Параллакс фото первого экрана — анимация, привязанная к скроллу, её ведёт сам браузер
+   (синхронно с прокруткой, без скрипта и без подёргиваний). Где не поддерживается — скрипт. */
+@supports (animation-timeline: scroll()) {
+  @keyframes hero-parallax { to { translate: 0 30vh; } }
+  .hero__media img {
+    animation: hero-parallax linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 100vh;
+  }
 }
 
 /* ===================== АНИМАЦИИ ПОЯВЛЕНИЯ ===================== */
@@ -926,6 +958,7 @@ html.menu-open { overflow: hidden; }
 .js [data-reveal="photo"].is-visible img { scale: 1; }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero__media img { animation: none !important; }
   .js .hero__media img,
   .js [data-intro],
   .js [data-intro-line],

@@ -311,6 +311,7 @@
   const hero = document.querySelector('.hero');
   const img = hero && hero.querySelector('.hero__media img');
   if (!img || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.CSS && CSS.supports('animation-timeline: scroll()')) return; // параллакс делает CSS
   let raf = 0;
   let lastY = -1;
   function frame() {
