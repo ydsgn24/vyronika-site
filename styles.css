@@ -803,8 +803,8 @@ html.menu-open { overflow: hidden; }
     inset: auto;
     flex: 1 1 auto;
     min-height: 300px;
-    margin: 12px 0 20px;
-    touch-action: pan-y;
+    margin: 44px 0 20px; /* воздух между заголовком и колесом */
+    touch-action: none; /* колесо крутится пальцем */
     /* Края колеса растворяются, не доходя до заголовка и названия */
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);

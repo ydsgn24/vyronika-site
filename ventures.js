@@ -65,16 +65,17 @@
     const W = stage.clientWidth;
     const H = wheel.clientHeight;
     const base = items.slice(N, 2 * N).map((it) => it.el.offsetWidth);
+    for (const it of items) it.w = base[it.i];
     const maxW = Math.max(...base);
     const itemH = items[0].el.offsetHeight;
     if (mobile) {
-      // Постоянный центр: место выбранного названия рассчитано по самому длинному, оно встаёт по центру экрана.
+      // Постоянный центр: выбранное название стоит по центру экрана (каждый пункт центрируется по своей ширине),
+      // видно по 3–4 пункта в каждую сторону.
       const R = 360;
-      const step = 6.5;
+      const step = 7.5;
       const scale = 1.3;
-      const x = Math.max(16, (W - maxW * scale) / 2);
-      const maxDeg = Math.min(60, (Math.asin(Math.min(1, (H / 2 + itemH) / R)) * 180) / Math.PI);
-      geo = { mobile, R, step, cx: x - R, cy: H / 2, itemH, scale, maxDeg };
+      const maxDeg = Math.min(30, (Math.asin(Math.min(1, (H / 2) / R)) * 180) / Math.PI);
+      geo = { mobile, R, step, cx: W / 2 - R, cy: H / 2, itemH, scale, maxDeg, centered: true };
     } else {
       const scale = 22 / 15;
       const R = Math.max(360, H * 0.56);
@@ -102,7 +103,8 @@
       const near = Math.max(0, 1 - Math.abs(o));
       const s = 1 + (geo.scale - 1) * near;
       el.style.visibility = '';
-      el.style.transform = `translate(${cx.toFixed(2)}px, ${(cy - itemH / 2).toFixed(2)}px) rotate(${deg.toFixed(3)}deg) translateX(${R}px) scale(${s.toFixed(4)})`;
+      const rx = geo.centered ? R - (it.w * s) / 2 : R;
+      el.style.transform = `translate(${cx.toFixed(2)}px, ${(cy - itemH / 2).toFixed(2)}px) rotate(${deg.toFixed(3)}deg) translateX(${rx.toFixed(2)}px) scale(${s.toFixed(4)})`;
       el.style.setProperty('--near', near.toFixed(3));
       el.style.opacity = (1 - 0.65 * (Math.abs(deg) / maxDeg) ** 1.5).toFixed(3);
     }
@@ -248,11 +250,50 @@
     step(d);
   });
 
+  // Мобайл: колесо крутится пальцем вверх-вниз и следует за ним без задержки; после отпускания —
+  // докручивается по инерции до ближайшего бренда.
+  let drag = null;
+  wheel.addEventListener('touchstart', (e) => {
+    if (!geo.mobile || e.touches.length !== 1) return;
+    const y = e.touches[0].clientY;
+    drag = { y0: y, p0: pos, y, t: performance.now(), v: 0, moved: false };
+  }, { passive: true });
+  wheel.addEventListener('touchmove', (e) => {
+    if (!drag) return;
+    e.preventDefault();
+    const y = e.touches[0].clientY;
+    const now = performance.now();
+    const z = wheel.getBoundingClientRect().height / wheel.offsetHeight || 1;
+    const per = (geo.R * geo.step * Math.PI) / 180 * z; // экранных px на один пункт
+    const dt = Math.max(1, now - drag.t);
+    drag.v = 0.8 * ((drag.y - y) / per / dt) + 0.2 * drag.v; // пунктов за мс
+    drag.y = y; drag.t = now;
+    if (Math.abs(y - drag.y0) > 4) drag.moved = true;
+    pos = target = drag.p0 + (drag.y0 - y) / per;
+    render();
+    setActive(mod(Math.round(pos), N));
+  }, { passive: false });
+  const endDrag = () => {
+    if (!drag) return;
+    const fling = Math.max(-6, Math.min(6, drag.v * 180));
+    if (drag.moved) {
+      target = Math.round(pos + fling);
+      kick();
+      wheel.dataset.dragged = '1';
+      setTimeout(() => { delete wheel.dataset.dragged; }, 350);
+    }
+    drag = null;
+  };
+  wheel.addEventListener('touchend', endDrag, { passive: true });
+  wheel.addEventListener('touchcancel', endDrag, { passive: true });
+  // Тап по пункту после перетаскивания не должен срабатывать как клик.
+  wheel.addEventListener('click', (e) => { if (wheel.dataset.dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+
   // Свайп по секции на мобильном: влево — следующий, вправо — предыдущий.
   let sx = null;
   let sy = 0;
   stage.addEventListener('touchstart', (e) => {
-    if (!geo.mobile) return;
+    if (!geo.mobile || e.target.closest('.wheel')) return;
     sx = e.touches[0].clientX;
     sy = e.touches[0].clientY;
   }, { passive: true });
@@ -289,7 +330,7 @@
   function buildStairs() {
     labelOff = layoutTop(label, section);
     if (!stairs) return;
-    statItems.forEach((el) => { el.style.transform = ''; });
+    statItems.forEach((el) => setTf(el, ''));
     H = about.offsetHeight;
     const W = about.clientWidth;
     const items = statItems.map((el) => ({
@@ -340,36 +381,52 @@
     if (shown !== p) sraf = requestAnimationFrame(frame);
   }
 
+  // Пишем в DOM только изменившиеся значения: переменные на .ventures__stage пересчитывают стили
+  // всех пунктов колеса, поэтому повторять одинаковое значение на каждом кадре дорого.
+  const last = new WeakMap();
+  function setVar(el, name, v) {
+    const m = last.get(el) || {};
+    if (m[name] === v) return;
+    m[name] = v; last.set(el, m);
+    el.style.setProperty(name, v);
+  }
+  function setTf(el, v) {
+    const m = last.get(el) || {};
+    if (m.tf === v) return;
+    m.tf = v; last.set(el, m);
+    el.style.transform = v;
+  }
+
   function draw(vh, top, p) {
     const z = mobileMq.matches ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mz')) || 1) : 1;
-    stage.style.setProperty('--glow', smooth(clamp01(1 - top / (vh * 0.3))).toFixed(4));
+    setVar(stage, '--glow', smooth(clamp01(1 - top / (vh * 0.3))).toFixed(3));
     // Ступени растут на высоту экрана, а не всего About: на мобайле About втрое выше экрана,
     // и полный рост превращал переход в рывок. Выше экрана закрывать нечего.
     const Hmax = Math.min(H, vh / z);
     let minH = Hmax;
     if (stairs && cols.length) {
       const n = cols.length;
-      const lag = 0.14;
+      const lag = mobileMq.matches ? 0.06 : 0.14; // на мобайле вторая ступень трогается почти сразу
       let maxPush = 0;
       cols.forEach((c, k) => {
         const h = smooth(clamp01((p - k * lag) / (1 - (n - 1) * lag))) * Hmax;
         minH = Math.min(minH, h);
-        c.el.style.transform = `translate3d(0, ${(H - h).toFixed(1)}px, 0)`;
+        setTf(c.el, `translate3d(0, ${(H - h).toFixed(1)}px, 0)`);
         const push = Math.max(0, h - c.free);
         maxPush = Math.max(maxPush, push);
-        for (const st of c.stats) st.style.transform = push ? `translate3d(0, ${(-push).toFixed(1)}px, 0)` : '';
+        for (const st of c.stats) setTf(st, push ? `translate3d(0, ${(-push).toFixed(1)}px, 0)` : '');
       });
-      for (const el of lifted) el.style.transform = maxPush ? `translate3d(0, ${(-maxPush).toFixed(1)}px, 0)` : '';
+      for (const el of lifted) setTf(el, maxPush ? `translate3d(0, ${(-maxPush).toFixed(1)}px, 0)` : '');
     }
     // Заголовок блока — на 100px ниже линии, где фон целиком стал зелёным (верх самой низкой ступени).
     // Низ About = верх зелёного блока, поэтому линия = top − minH. Выше верха экрана блок не поднимаем;
     // в начале перехода, наоборот, опускаем, чтобы отступ от линии был не меньше 100px.
     let lift = 0;
     if (stairs && cols.length) lift = Math.max(-vh / z, Math.min(Math.max(0, top / z), labelOff + minH - 100));
-    stage.style.transform = lift ? `translate3d(0, ${(-lift).toFixed(1)}px, 0)` : '';
+    setTf(stage, lift ? `translate3d(0, ${(-lift).toFixed(1)}px, 0)` : '');
     const labelNow = top + (labelOff - lift) * z;
     const enter = smooth(clamp01((vh - labelNow) / (vh * 0.35)));
-    stage.style.setProperty('--enter', enter.toFixed(4));
+    setVar(stage, '--enter', enter.toFixed(3));
     if (enter > 0.1) label.classList.add('is-visible');
   }
 
