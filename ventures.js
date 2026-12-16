@@ -274,21 +274,30 @@
   const smooth = (x) => x * x * (3 - 2 * x);
   let cols = [];
 
+  const GAP = 64; // зазор между цифрой и ступенью
+  // Геометрия, снятая один раз при сборке (px макета): во время скролла ничего не измеряем,
+  // меняем только transform — так браузер не пересчитывает раскладку на каждом кадре.
+  let H = 0;
+  let labelOff = 0; // верх заголовка от верха зелёного блока
+
+  function layoutTop(el, root) {
+    let y = 0;
+    for (let n = el; n && n !== root; n = n.offsetParent) y += n.offsetTop;
+    return y;
+  }
+
   function buildStairs() {
+    labelOff = layoutTop(label, section);
     if (!stairs) return;
     statItems.forEach((el) => { el.style.transform = ''; });
-    // Позиции цифр относительно блока About (без сдвигов).
-    const box = about.getBoundingClientRect();
-    // На мобайле страница масштабирована (zoom): экранные px → px макета.
-    const z = box.width / about.offsetWidth || 1;
-    const rects = statItems.map((el) => {
-      const r = el.getBoundingClientRect();
-      return { el, left: Math.round((r.left - box.left) / z), bottom: (r.bottom - box.top) / z };
-    });
-    // Колонки по позициям цифр: край ступени — левее цифры на поле (как на видео).
-    const lefts = [...new Set(rects.map((r) => r.left))].sort((x, y) => x - y);
+    H = about.offsetHeight;
     const W = about.clientWidth;
-    const H = about.offsetHeight;
+    const items = statItems.map((el) => ({
+      el, left: Math.round(layoutLeft(el)),
+      bottom: layoutTop(el, about) + el.offsetHeight,
+    }));
+    // Колонки по позициям цифр: край ступени — левее цифры на поле (как на видео).
+    const lefts = [...new Set(items.map((r) => r.left))].sort((x, y) => x - y);
     const gutter = geo && geo.mobile ? 16 : 40;
     const edges = lefts.map((x, k) => (k === 0 ? 0 : Math.max(0, x - gutter)));
     stairs.innerHTML = '';
@@ -298,74 +307,77 @@
       const right = k < edges.length - 1 ? edges[k + 1] : W;
       el.style.left = `${x}px`;
       el.style.width = `${right - x + 1}px`; // +1 — без щелей между колонками
+      el.style.height = `${H}px`;
+      el.style.transform = `translate3d(0, ${H}px, 0)`;
       stairs.appendChild(el);
-      const mine = rects.filter((r) => r.left === lefts[k]);
-      // Насколько ступень вырастет, прежде чем упрётся в нижнюю цифру колонки (зазор 64px).
-      const free = Math.max(0, H - Math.max(...mine.map((r) => r.bottom)) - 64);
-      return { el, x, right, free, stats: mine.map((r) => r.el) };
+      const mine = items.filter((r) => r.left === lefts[k]);
+      // Насколько ступень вырастет, прежде чем подойдёт к нижней цифре колонки на GAP.
+      const free = Math.max(0, H - Math.max(...mine.map((r) => r.bottom)) - GAP);
+      return { el, free, stats: mine.map((r) => r.el) };
     });
   }
 
-  const GAP = 64; // зазор между цифрой и ступенью
-  function layoutBottom(el) {
-    let y = el.offsetHeight;
-    for (let n = el; n && n !== about; n = n.offsetParent) y += n.offsetTop;
-    return y;
+  function layoutLeft(el) {
+    let x = 0;
+    for (let n = el; n && n !== about; n = n.offsetParent) x += n.offsetLeft;
+    return x;
   }
 
-  let shift = 0; // на сколько содержимое блока поднято навстречу ступеням (px макета)
+  // Прогресс сглаживается по кадрам: скролл на телефоне приходит рывками, а ступени едут плавно.
+  let shown = -1;
+  let sraf = 0;
+  const vhNow = () => window.__vh || window.innerHeight;
 
-  function blend() {
-    // Стабильная высота экрана (без прыжков от панелей Safari) — её считает скрипт в <head>.
-    const vh = window.__vh || window.innerHeight;
-    const top = section.getBoundingClientRect().top;
+  function frame() {
+    sraf = 0;
+    const vh = vhNow();
+    const top = section.getBoundingClientRect().top; // единственное измерение за кадр
+    // Начинаем, когда низ About на нижней кромке экрана; заканчиваем, когда зелёный блок дошёл до верха.
+    const p = clamp01((vh - top) / vh);
+    shown = shown < 0 || reduceMotion ? p : shown + (p - shown) * 0.22;
+    if (Math.abs(p - shown) < 0.0005) shown = p;
+    draw(vh, top, shown);
+    if (shown !== p) sraf = requestAnimationFrame(frame);
+  }
+
+  function draw(vh, top, p) {
+    const z = mobileMq.matches ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mz')) || 1) : 1;
     stage.style.setProperty('--glow', smooth(clamp01(1 - top / (vh * 0.3))).toFixed(4));
-    if (!stairs || !cols.length) { place(vh, top); return; }
-
-    // Начинаем, когда низ About на нижней кромке экрана; заканчиваем, когда зелёный блок на 25% высоты.
-    const p = clamp01((vh - top) / (vh * 0.75));
-    const H = about.offsetHeight;
-    const n = cols.length;
-    const lag = 0.14;
-    let maxPush = 0;
-    cols.forEach((c, k) => {
-      const h = smooth(clamp01((p - k * lag) / (1 - (n - 1) * lag))) * H;
-      c.el.style.height = `${h.toFixed(1)}px`;
-      // Свободное место считаем по живой раскладке (без transform): высота About могла измениться после сборки.
-      const free = Math.max(0, H - Math.max(...c.stats.map(layoutBottom)) - GAP);
-      const push = Math.max(0, h - free);
-      maxPush = Math.max(maxPush, push);
-      for (const s of c.stats) s.style.transform = push ? `translateY(${(-push).toFixed(1)}px)` : '';
-    });
-    for (const el of lifted) el.style.transform = maxPush ? `translateY(${(-maxPush).toFixed(1)}px)` : '';
-    place(vh, top);
-  }
-
-  // Заголовок блока встаёт на 100px ниже линии, где фон целиком стал зелёным (верх самой низкой ступени),
-  // и проявляется вместе с содержимым уже во время перехода.
-  function place(vh, top) {
-    const box = about.getBoundingClientRect();
-    const z = box.width / about.offsetWidth || 1;
-    let lift = 0;
-    if (cols.length) {
-      const minH = Math.min(...cols.map((c) => parseFloat(c.el.style.height) || 0));
-      const line = box.bottom - minH * z; // экранные px
-      const labelTop = label.getBoundingClientRect().top + shift * z; // без текущего подъёма
-      // Не выше верха экрана: когда бежевого уже не видно, блок просто стоит на весь экран.
-      lift = Math.max(0, Math.min(top, labelTop - (line + 100 * z))) / z;
+    // Ступени растут на высоту экрана, а не всего About: на мобайле About втрое выше экрана,
+    // и полный рост превращал переход в рывок. Выше экрана закрывать нечего.
+    const Hmax = Math.min(H, vh / z);
+    let minH = Hmax;
+    if (stairs && cols.length) {
+      const n = cols.length;
+      const lag = 0.14;
+      let maxPush = 0;
+      cols.forEach((c, k) => {
+        const h = smooth(clamp01((p - k * lag) / (1 - (n - 1) * lag))) * Hmax;
+        minH = Math.min(minH, h);
+        c.el.style.transform = `translate3d(0, ${(H - h).toFixed(1)}px, 0)`;
+        const push = Math.max(0, h - c.free);
+        maxPush = Math.max(maxPush, push);
+        for (const st of c.stats) st.style.transform = push ? `translate3d(0, ${(-push).toFixed(1)}px, 0)` : '';
+      });
+      for (const el of lifted) el.style.transform = maxPush ? `translate3d(0, ${(-maxPush).toFixed(1)}px, 0)` : '';
     }
-    shift = lift;
-    stage.style.transform = lift ? `translateY(${(-lift).toFixed(1)}px)` : '';
-    const labelNow = label.getBoundingClientRect().top;
+    // Заголовок блока — на 100px ниже линии, где фон целиком стал зелёным (верх самой низкой ступени).
+    // Низ About = верх зелёного блока, поэтому линия = top − minH. Выше верха экрана блок не поднимаем;
+    // в начале перехода, наоборот, опускаем, чтобы отступ от линии был не меньше 100px.
+    let lift = 0;
+    if (stairs && cols.length) lift = Math.max(-vh / z, Math.min(Math.max(0, top / z), labelOff + minH - 100));
+    stage.style.transform = lift ? `translate3d(0, ${(-lift).toFixed(1)}px, 0)` : '';
+    const labelNow = top + (labelOff - lift) * z;
     const enter = smooth(clamp01((vh - labelNow) / (vh * 0.35)));
     stage.style.setProperty('--enter', enter.toFixed(4));
     if (enter > 0.1) label.classList.add('is-visible');
   }
 
+  const blend = () => { if (!sraf) sraf = requestAnimationFrame(frame); };
   window.addEventListener('scroll', blend, { passive: true });
-  window.addEventListener('resize', () => { buildStairs(); blend(); });
+  window.addEventListener('resize', () => { buildStairs(); shown = -1; blend(); });
   buildStairs();
-  blend();
+  frame();
 
   function layout() {
     measure();
@@ -387,5 +399,5 @@
   pos = target;
   render();
   setActive(mod(Math.round(pos), N));
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); buildStairs(); blend(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); buildStairs(); shown = -1; blend(); });
 })();
