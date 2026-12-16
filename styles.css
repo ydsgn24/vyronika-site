@@ -669,7 +669,7 @@ html.menu-open { overflow: hidden; }
   /* Масштаб макета 390 под ширину экрана (--mz задаёт скрипт в <head>) */
   body { zoom: var(--mz, 1); }
 
-  .hero { aspect-ratio: auto; height: 844px; }
+  .hero { aspect-ratio: auto; height: min(844px, var(--hero-h, 844px)); min-height: 600px; } /* вся кнопка — на первом экране */
   .hero__media img { object-fit: cover; }
 
   /* Фото в макете: 753×1131 при сдвиге −167/−287 на ширине 390 */
@@ -804,11 +804,12 @@ html.menu-open { overflow: hidden; }
     flex: 1 1 auto;
     min-height: 300px;
     margin: 44px 0 20px; /* воздух между заголовком и колесом */
-    touch-action: none; /* колесо крутится пальцем */
+    touch-action: pan-y; /* пока блок подъезжает — обычная прокрутка */
     /* Края колеса растворяются, не доходя до заголовка и названия */
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
   }
+  .wheel.is-locked { touch-action: none; } /* блок на весь экран — колесо крутится пальцем */
   .wheel__item { height: 24px; font-size: 15px; line-height: 24px; letter-spacing: -0.15px; }
   .ventures__panel {
     position: relative;

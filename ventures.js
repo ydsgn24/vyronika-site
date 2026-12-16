@@ -255,6 +255,8 @@
   let drag = null;
   wheel.addEventListener('touchstart', (e) => {
     if (!geo.mobile || e.touches.length !== 1) return;
+    // Крутим колесо, только когда блок встал на весь экран; пока он подъезжает — палец листает страницу.
+    if (!wheel.classList.contains('is-locked')) return;
     const y = e.touches[0].clientY;
     drag = { y0: y, p0: pos, y, t: performance.now(), v: 0, moved: false };
   }, { passive: true });
@@ -406,7 +408,7 @@
     let minH = Hmax;
     if (stairs && cols.length) {
       const n = cols.length;
-      const lag = mobileMq.matches ? 0.06 : 0.14; // на мобайле вторая ступень трогается почти сразу
+      const lag = mobileMq.matches ? 0.1 : 0.14; // на мобайле вторая ступень трогается сразу за первой, но заметно отстаёт
       let maxPush = 0;
       cols.forEach((c, k) => {
         const h = smooth(clamp01((p - k * lag) / (1 - (n - 1) * lag))) * Hmax;
@@ -427,6 +429,7 @@
     const labelNow = top + (labelOff - lift) * z;
     const enter = smooth(clamp01((vh - labelNow) / (vh * 0.35)));
     setVar(stage, '--enter', enter.toFixed(3));
+    wheel.classList.toggle('is-locked', mobileMq.matches && top <= 2);
     if (enter > 0.1) label.classList.add('is-visible');
   }
 
