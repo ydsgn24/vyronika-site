@@ -13,7 +13,7 @@ document.documentElement.classList.add('js');
 // Мобайл (< 1024): страница собирается ровно на 390px, как в Figma, и пропорционально масштабируется под ширину экрана.
 (function () {
   var r = document.documentElement;
-  var lastW = 0, maxH = 0;
+  var lastW = 0, maxH = 0, minSH = 0;
   function fit() {
     var w = r.clientWidth || window.innerWidth;
     var z = w < 1024 ? w / 390 : 1;
@@ -22,17 +22,20 @@ document.documentElement.classList.add('js');
     // Берём большую высоту (панели Safari свёрнуты) и не уменьшаем её, пока не сменилась ширина:
     // иначе при скролле панели прячутся/появляются и блок прыгает.
     var h = window.innerHeight, sh = window.innerHeight;
-    if (window.CSS && CSS.supports('height: 100lvh') && document.body) {
+    if (window.CSS && CSS.supports('height: 100lvh')) {
+      // Замер — в <html>, а не в <body>: body на мобайле масштабирован (zoom) и исказил бы высоту.
       var probe = document.createElement('div');
       probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none';
-      document.body.appendChild(probe);
+      r.appendChild(probe);
       h = Math.max(h, probe.getBoundingClientRect().height);
       probe.style.height = '100svh';
       sh = Math.min(sh, probe.getBoundingClientRect().height);
       probe.remove();
     }
     // Первый экран — по малой высоте (панели Safari развёрнуты), чтобы кнопка была видна сразу.
-    r.style.setProperty('--hero-h', (sh / z) + 'px');
+    if (w !== lastW || !minSH) minSH = sh; else minSH = Math.min(minSH, sh);
+    r.style.setProperty('--hero-h', (minSH / z) + 'px');
+    r.style.setProperty('--svh-h', (minSH / z) + 'px');
     if (w !== lastW) { lastW = w; maxH = 0; }
     maxH = Math.max(maxH, h);
     r.style.setProperty('--app-h', (maxH / z) + 'px');

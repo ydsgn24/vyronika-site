@@ -669,7 +669,7 @@ html.menu-open { overflow: hidden; }
   /* Масштаб макета 390 под ширину экрана (--mz задаёт скрипт в <head>) */
   body { zoom: var(--mz, 1); }
 
-  .hero { aspect-ratio: auto; height: min(844px, var(--hero-h, 844px)); min-height: 600px; } /* вся кнопка — на первом экране */
+  .hero { aspect-ratio: auto; height: min(844px, calc(var(--hero-h, 820px) + 24px)); min-height: 600px; } /* чуть выше видимой части, кнопка всё равно на первом экране */
   .hero__media img { object-fit: cover; }
 
   /* Фото в макете: 753×1131 при сдвиге −167/−287 на ширине 390 */
@@ -793,8 +793,10 @@ html.menu-open { overflow: hidden; }
     position: relative;
     display: flex;
     flex-direction: column;
-    height: var(--app-h, 844px);
-    min-height: 620px;
+    /* По малой высоте экрана (панели Safari развёрнуты): весь блок виден всегда,
+       а когда панели прячутся, высота не меняется — ничего не прыгает */
+    height: var(--svh-h, 760px);
+    min-height: 600px;
     padding: 31px 0 24px;
   }
   .ventures__label { position: static; margin: 0 16px; text-align: left; }

@@ -429,13 +429,24 @@
     const labelNow = top + (labelOff - lift) * z;
     const enter = smooth(clamp01((vh - labelNow) / (vh * 0.35)));
     setVar(stage, '--enter', enter.toFixed(3));
-    wheel.classList.toggle('is-locked', mobileMq.matches && top <= 2);
+    // Колесо ловит палец, когда сам блок (с учётом подъёма) стоит у верха экрана и полностью проявился.
+    wheel.classList.toggle('is-locked', mobileMq.matches && top - lift * z <= 2 && enter > 0.98);
     if (enter > 0.1) label.classList.add('is-visible');
   }
 
   const blend = () => { if (!sraf) sraf = requestAnimationFrame(frame); };
   window.addEventListener('scroll', blend, { passive: true });
-  window.addEventListener('resize', () => { buildStairs(); shown = -1; blend(); });
+  // На телефоне resize приходит каждый раз, когда Safari прячет/показывает панели при скролле.
+  // Пересобираем всё только при смене ширины (поворот, другое окно), иначе — просто перерисовка.
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastW) { blend(); return; }
+    lastW = window.innerWidth;
+    layout();
+    buildStairs();
+    shown = -1;
+    blend();
+  });
   buildStairs();
   frame();
 
@@ -445,7 +456,6 @@
     target = Math.round(pos);
     render();
   }
-  window.addEventListener('resize', layout);
   mobileMq.addEventListener('change', layout);
   window.addEventListener('site:lang', () => {
     const i = active;

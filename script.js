@@ -304,3 +304,26 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 })();
+
+/* Параллакс фото на первом экране: при скролле фото уезжает медленнее страницы.
+   Только transform и только пока первый экран виден — без пересчёта раскладки. */
+(() => {
+  const hero = document.querySelector('.hero');
+  const img = hero && hero.querySelector('.hero__media img');
+  if (!img || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = 0;
+  let lastY = -1;
+  function frame() {
+    raf = 0;
+    const y = window.scrollY;
+    const h = hero.offsetHeight;
+    const z = hero.getBoundingClientRect().height / h || 1;
+    const shift = Math.min(y / z, h) * 0.3; // px макета
+    const v = Math.round(shift * 10) / 10;
+    if (v === lastY) return;
+    lastY = v;
+    img.style.transform = v ? `translate3d(0, ${v}px, 0)` : '';
+  }
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  frame();
+})();
