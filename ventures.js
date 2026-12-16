@@ -72,9 +72,9 @@
       // Колесо — в левой части экрана (левая половина крутит бренды, правая листает страницу),
       // постоянный центр, видно по 3–4 пункта в каждую сторону.
       const R = 360;
-      const step = 7.5;
+      const step = 6; // плотнее: меньше расстояние между пунктами
       const scale = 1.3;
-      const maxDeg = Math.min(30, (Math.asin(Math.min(1, (H / 2) / R)) * 180) / Math.PI);
+      const maxDeg = Math.min(25, (Math.asin(Math.min(1, (H / 2) / R)) * 180) / Math.PI);
       geo = { mobile, R, step, cx: 52 - R, cy: H / 2, itemH, scale, maxDeg }; // 52: крайние пункты дуги не упираются в край экрана
     } else {
       const scale = 22 / 15;
@@ -341,6 +341,8 @@
   const zoomNow = () => (mobileMq.matches ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mz')) || 1) : 1);
   const blockTop = () => section.getBoundingClientRect().top + OV * zoomNow();
   const cover = section.querySelector('.ventures__cover');
+  const glowEl = section.querySelector('.ventures__glow');
+  const grainEl = section.querySelector('.ventures__grain');
   const riders = [label, wheel, numEl, panel];
   let riderBase = riders.map(() => ''); // собственный transform из CSS (панель на десктопе центрируется сдвигом)
 
@@ -468,9 +470,18 @@
     riders.forEach((r, k) => setTf(r, `${riderBase[k]} ${ride}`.trim()));
     const labelNow = want + labelOff * z;
     const enter = smooth(clamp01((vh - labelNow) / (vh * 0.35)));
-    setVar(stage, '--enter', enter.toFixed(3));
+    // Проявление — прямо в элементы (opacity и translate идут на видеокарте, стили колеса не пересчитываются).
+    const en = enter.toFixed(3);
+    setVar(wheel, 'opacity', en);
+    setVar(wheel, 'translate', `${((enter - 1) * 60).toFixed(1)}px 0`);
+    for (const el of [panel, numEl]) {
+      setVar(el, 'opacity', en);
+      setVar(el, 'translate', `0 ${((1 - enter) * 40).toFixed(1)}px`);
+    }
     // Градиенты и зерно проявляются вместе с содержимым, а не включаются в конце перехода.
-    setVar(stage, '--glow', smooth(clamp01((vh - labelNow) / (vh * 0.6))).toFixed(3));
+    const glow = smooth(clamp01((vh - labelNow) / (vh * 0.6)));
+    setVar(glowEl, 'opacity', glow.toFixed(3));
+    setVar(grainEl, 'opacity', (0.05 * glow).toFixed(3));
     // Колесо ловит палец, когда сам блок (с учётом подъёма) стоит у верха экрана и полностью проявился.
     wheel.classList.toggle('is-locked', mobileMq.matches && top <= 2 && -top <= REST && enter > 0.98);
     if (enter > 0.1) label.classList.add('is-visible');
