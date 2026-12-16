@@ -1,0 +1,939 @@
+/* Vyeronika Gamyeva — по макету Figma «Vyronika: первые экраны» (Desktop 1440, Mobile 390) */
+
+:root {
+  --racing-green: #0b3b2c;
+  --emerald: #00704a;
+  --hunter-green: #3e6e58;
+  --mint: #cdebdc;
+  --graphite: #2e3135;
+  --linen: #f3ecdf;
+  --sand: #e4d8c3;
+  --camel: #cdb994;
+  --muted-green: #5f7f6c;
+
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-mask: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--linen);
+  color: var(--racing-green);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+
+/* ===================== HERO ===================== */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;               /* первый экран ровно по высоте окна */
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--racing-green);
+  color: var(--linen);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* hero-desktop-1440x900.png: экспорт Figma, возвращённый к пропорциям кадра 1440×900 */
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(156.35deg, rgba(0, 0, 0, 0) 51.971%, rgba(0, 0, 0, 0.7) 77.924%);
+}
+
+.hero__head {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px 40px;
+}
+
+/* Founder, / Principal, / Investor / & Curator: строки наложены в одной ячейке со сдвигами из макета */
+.roles {
+  display: inline-grid;
+  grid-template: max-content / max-content;
+  place-items: start;
+  margin: 0;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -1.125px;
+  white-space: nowrap;
+}
+
+.roles__line { grid-area: 1 / 1; line-height: 43.68px; overflow: hidden; white-space: pre; }
+.roll-char { display: inline-block; white-space: pre; }
+.roles__line--1 { margin: 0; }
+.roles__line--2 { margin: 26px 0 0 28px; }
+.roles__line--3 { margin: 49px 0 0 0; }
+.roles__line--4 { margin: 71px 0 0 20px; line-height: 50.2px; }
+
+.roles em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: -0.56px;
+}
+
+.menu-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.menu-btn:hover { opacity: 0.7; }
+.menu-btn__icon--mobile { display: none; }
+
+.lang {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 129px;
+  height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+}
+
+.lang__btn {
+  appearance: none;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 200ms ease, color 200ms ease;
+}
+
+.lang__btn[aria-pressed="true"] { opacity: 1; cursor: default; }
+.lang__btn:hover { opacity: 1; color: var(--mint); }
+.lang__btn[aria-pressed="true"]:hover { color: inherit; }
+.lang__sep { opacity: 0.5; }
+
+.hero__name {
+  position: absolute;
+  left: 40px;
+  bottom: 32.41px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  /* 150px при 1440×900; уменьшается и по ширине, и по высоте окна */
+  font-size: clamp(80px, min(10.4167vw, 16.6667svh), 150px);
+  font-weight: 500;
+  line-height: 1.27196;          /* 190.794 / 150 */
+  letter-spacing: -0.056em;      /* −8.4px при 150px */
+  white-space: nowrap;
+}
+
+.mask { display: block; overflow: hidden; }
+.mask:first-child { margin-bottom: -0.42em; } /* −63px при 150px */
+.mask > span { display: block; }
+
+.hero__intro {
+  position: absolute;
+  right: 40px;
+  bottom: 68.2px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+  width: 340px;
+}
+
+.hero__lead {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 27.6px;
+  letter-spacing: -0.75px;
+  text-indent: 69px;
+}
+
+/* ---- Pill button (компонент Figma «Pill button») ---- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 23px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+}
+
+.pill--light {
+  border: 1px solid transparent;
+  background: var(--linen);
+  color: var(--racing-green);
+}
+/* Наведение: тёмно-зелёная кнопка, бежевый текст; тонкая обводка видна и на зелёном фоне */
+.pill--light:hover {
+  border-color: rgba(243, 236, 223, 0.5);
+  background: var(--racing-green);
+  color: var(--linen);
+}
+
+.pill__icon { flex: none; transition: transform 300ms var(--ease-out); }
+.pill:hover .pill__icon { transform: translate(2px, -2px); }
+.pill__icon--mobile { display: none; }
+
+/* ===================== ABOUT ===================== */
+
+.about {
+  position: relative;
+  overflow: clip; /* поднятый ступенями контент уходит под верх блока */
+  padding: 120px 40px 50px;
+  background: var(--linen);
+  color: var(--racing-green);
+}
+
+.about__grid, .stats, .quote--desktop { position: relative; z-index: 1; }
+.about__grid, .quote--desktop, .stat { will-change: transform; }
+
+/* Цифры: 4 в ряд, Inter Medium 100px (Figma, Frame 10) */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 150px;
+  padding: 0 40px;
+}
+
+.stat { width: 200px; }
+
+.stat__num {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 100px;
+  font-weight: 500;
+  line-height: 101px;
+  letter-spacing: -5.6px;
+}
+
+.stat__text {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--graphite);
+}
+
+/* Ступени: зелёные колонки поднимаются снизу (высоту задаёт ventures.js) */
+.stairs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stairs__col {
+  position: absolute;
+  bottom: 0;
+  height: 0;
+  background: var(--racing-green);
+}
+
+
+.about__grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 477px;
+}
+
+.about__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+}
+
+.about__photo {
+  position: relative;
+  width: 238px;
+  height: 286px;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Тёмно-зелёная подложка, по которой поднимается фото */
+.about__photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--racing-green);
+}
+
+.about__photo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.about__main {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: min(801px, 58vw);
+}
+
+.about__title {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 58.24px;
+  letter-spacing: -2.8px;
+  text-indent: 134.4px;
+}
+
+.about__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 59.36px;
+  letter-spacing: -1.7808px;
+}
+
+.about__bio {
+  margin: 0;
+  font-size: 16px;
+  line-height: 23.2px;
+  color: var(--graphite);
+}
+
+/* Рукописная подпись «Цитата от Вероники»: вектор из Figma (текст в кривых), наклон уже в контуре */
+.quote { margin: 0; }
+.quote__svg { display: block; overflow: visible; }
+.quote__svg path { fill: currentColor; }
+
+.quote--desktop {
+  position: absolute;
+  top: 506.25px;
+  right: 58.82px;
+  color: inherit;
+}
+
+.quote--mobile { display: none; }
+
+/* ===================== GLOBAL VENTURES & ECOSYSTEMS ===================== */
+
+.ventures {
+  position: relative;
+  /* Десктоп: один экран; бренды листаются колёсиком мыши над колесом слева */
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  background: var(--racing-green);
+  color: var(--linen);
+}
+
+.ventures__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--racing-green);
+}
+
+/* Блики градиента проявляются, когда блок доезжает до верха, — без шва с залитым About */
+.ventures__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--glow, 1);
+  background:
+    radial-gradient(60% 60% at 88% 32%, rgba(36, 140, 101, 0.55), rgba(36, 140, 101, 0) 70%),
+    radial-gradient(55% 45% at 55% 110%, rgba(30, 128, 92, 0.5), rgba(30, 128, 92, 0) 70%),
+    radial-gradient(45% 60% at 0% 50%, rgba(4, 26, 19, 0.55), rgba(4, 26, 19, 0) 75%);
+}
+
+/* Блики и зерно гаснут к верхнему краю — на стыке с About нет резкой границы */
+.ventures__stage::before,
+.ventures__stage::after {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28%);
+}
+
+/* Зерно поверх градиента */
+.ventures__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(0.14 * var(--glow, 1));
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ventures__label {
+  position: absolute;
+  top: 50px;
+  right: 40px;
+  text-align: right;
+  z-index: 2;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+}
+
+/* Колесо, карточка и номер проявляются в конце перехода ступенями (--enter задаёт ventures.js) */
+.wheel, .ventures__panel, .ventures__num {
+  opacity: var(--enter, 1);
+  translate: 0 calc((1 - var(--enter, 1)) * 40px);
+}
+.wheel { translate: calc((var(--enter, 1) - 1) * 60px) 0; }
+
+.wheel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+}
+
+.wheel__item {
+  --near: 0;
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 15px/24px var(--font-sans);
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+  /* Остальные пункты — приглушённый мятно-зелёный, выбранный — ярко-белый и жирнее */
+  font-weight: calc(400 + var(--near) * 200);
+  color: color-mix(in srgb, #fff calc(var(--near) * 100%), color-mix(in srgb, var(--mint) 72%, var(--hunter-green)));
+  transform-origin: 0 50%;
+  will-change: transform;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.wheel__item:hover { color: #fff; }
+
+.ventures__panel {
+  position: absolute;
+  left: 54.2vw;
+  right: 40px;
+  top: 50%;
+  z-index: 2;
+  max-width: 560px;
+  transform: translateY(-50%);
+}
+
+/* Нумерация 01 / 22 — внизу справа */
+.ventures__num {
+  position: absolute;
+  right: 40px;
+  bottom: 40px;
+  z-index: 2;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--linen);
+}
+
+.ventures__num span { color: color-mix(in srgb, var(--mint) 72%, var(--hunter-green)); }
+
+.venture__title {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.venture__line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.venture__line > * { display: block; }
+
+
+.venture__text {
+  max-width: 440px;
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 23.2px;
+  color: color-mix(in srgb, var(--mint) 80%, var(--hunter-green));
+}
+
+.ventures__foot { display: none; }
+
+.ventures__arrows { display: flex; gap: 8px; }
+
+.ventures__arrow {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(243, 236, 223, 0.4);
+  border-radius: 50%;
+  background: none;
+  color: var(--linen);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.ventures__arrow:hover { background: var(--linen); color: var(--racing-green); }
+
+/* Смена бренда: строки названия выезжают из-под маски, остальное проявляется */
+.venture__line > * { animation: venture-line 900ms var(--ease-mask) var(--d, 0ms) both; }
+.venture__fade { animation: venture-fade 700ms var(--ease-out) var(--d, 0ms) both; }
+.venture.is-probe * { animation: none; }
+
+@keyframes venture-line { from { translate: 0 105%; } }
+@keyframes venture-fade { from { opacity: 0; translate: 0 10px; } }
+
+
+/* ===================== МЕНЮ-ШТОРКА ===================== */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 40px 40px;
+  overflow-y: auto;
+  background:
+    radial-gradient(60% 55% at 92% 6%, rgba(36, 140, 101, 0.5), rgba(36, 140, 101, 0) 70%),
+    radial-gradient(50% 50% at 10% 100%, rgba(30, 128, 92, 0.4), rgba(30, 128, 92, 0) 70%),
+    var(--racing-green);
+  color: var(--linen);
+  /* Шторка опускается сверху */
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 900ms var(--ease-mask), visibility 0s linear 900ms;
+  visibility: hidden;
+}
+
+.menu[hidden] { display: none; }
+
+.menu.is-open {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 900ms var(--ease-mask), visibility 0s;
+}
+
+.menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.menu__brand {
+  width: 220px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+}
+
+.menu__lang { width: 220px; }
+
+.menu__close {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu__close svg { transition: rotate 600ms var(--ease-out), opacity 300ms ease; rotate: -90deg; opacity: 0; }
+.menu.is-open .menu__close svg { rotate: 0deg; opacity: 1; transition-delay: 250ms; }
+.menu__close:hover { color: var(--mint); }
+
+.menu__nav { flex: 1; display: flex; align-items: center; padding: 32px 0; }
+
+.menu__list { margin: 0; padding: 0; list-style: none; }
+
+.menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-size: clamp(36px, 6.4svh, 64px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  transition: color 250ms ease;
+}
+
+.menu__num {
+  min-width: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: color-mix(in srgb, var(--mint) 72%, var(--hunter-green));
+}
+
+/* Пункты выезжают снизу из-под маски строки, по очереди */
+.menu__label { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.menu__label > span {
+  display: block;
+  translate: 0 105%;
+  transition: translate 900ms var(--ease-mask) calc(200ms + var(--i) * 50ms), color 250ms ease;
+}
+.menu.is-open .menu__label > span { translate: none; }
+
+.menu__link:hover .menu__label > span { color: var(--mint); }
+
+.menu__bottom {
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 600ms ease, translate 600ms var(--ease-out);
+}
+.menu.is-open .menu__bottom { opacity: 1; translate: none; transition-delay: 600ms; }
+
+.menu__cta { height: 52px; padding: 0 26px; font-size: 16px; }
+
+html.menu-open { overflow: hidden; }
+
+
+/* ===================== MOBILE (< 1024) ===================== */
+
+@media (max-width: 1023px) {
+  /* Масштаб макета 390 под ширину экрана (--mz задаёт скрипт в <head>) */
+  body { zoom: var(--mz, 1); }
+
+  .hero { aspect-ratio: auto; height: 844px; }
+  .hero__media img { object-fit: cover; }
+
+  /* Фото в макете: 753×1131 при сдвиге −167/−287 на ширине 390 */
+  .hero__media {
+    inset: auto;
+    left: -167px;
+    top: -287px;
+    width: 753px;
+    height: 1131px;
+  }
+
+  .hero__media::after {
+    background-image: linear-gradient(187.42deg, rgba(0, 0, 0, 0) 60.024%, rgba(0, 0, 0, 0.7) 86.298%, rgba(0, 0, 0, 0) 91.339%);
+  }
+
+  .hero__head { padding: 12px 10px 12px 20px; }
+  .menu-btn { width: 44px; }
+  .menu-btn__icon--desktop { display: none; }
+  .menu-btn__icon--mobile { display: block; }
+  .hero__head .lang { display: none; } /* языки на мобайле — только в бургере */
+
+  .hero__bottom {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 16px 31px;
+  }
+
+  .hero__name {
+    position: static;
+    font-size: 80px;
+    line-height: 101px;
+    letter-spacing: -4.48px;
+  }
+
+  .mask:first-child { margin-bottom: -30px; }
+
+  .hero__intro {
+    position: static;
+    align-items: stretch;
+    gap: 40px;
+    width: 100%;
+  }
+
+  .hero__lead {
+    font-weight: 500;
+    line-height: 28px;
+    letter-spacing: -0.875px;
+    text-indent: 75px;
+  }
+
+  .pill {
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 22px;
+    border-radius: 26px;
+    font-size: 16px;
+    letter-spacing: -0.16px;
+  }
+
+  .pill__icon--desktop { display: none; }
+  .pill__icon--mobile { display: block; }
+
+  .about { padding: 84px 16px 32px; }
+  /* Цифры: две колонки, цифра под цифрой — и две ступени при переходе */
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 16px;
+    margin-top: 64px;
+    padding: 0;
+  }
+  .stat { width: auto; }
+  .stat__num { font-size: 64px; line-height: 66px; letter-spacing: -3.584px; }
+  .stat__text { max-width: 150px; margin-top: 8px; font-size: 14px; line-height: 19px; }
+
+  .about__grid { flex-direction: column; gap: 0; min-height: 0; }
+  .about__aside, .about__main { display: contents; }
+
+  .eyebrow { order: 1; }
+  .about__title { order: 2; margin-top: 20px; }
+  .about__bio { order: 3; margin-top: 20px; }
+  .about__photo { order: 4; margin-top: 64px; }
+
+  .about__title {
+    max-width: 350px;
+    font-optical-sizing: none; /* как в Figma: обычный Inter, иначе строки переносятся иначе */
+    font-size: 36px;
+    line-height: 37.8px;
+    letter-spacing: -1.8px;
+    text-indent: 72px;
+  }
+
+  .about__title em { font-size: 38.16px; letter-spacing: -1.1448px; }
+
+  .about__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 358 / 437.5;
+  }
+
+  .about__photo img { object-position: center; }
+
+  .quote--desktop { display: none; }
+
+  .quote--mobile {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 12.5px;
+    bottom: 10px;
+    color: var(--linen);
+  }
+
+  /* Global Ventures на мобайле: блок на весь экран — заголовок сверху, колесо в середине, карточка внизу */
+  .ventures { height: auto; min-height: 0; }
+  .ventures__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: var(--app-h, 844px);
+    min-height: 620px;
+    padding: 31px 0 24px;
+  }
+  .ventures__label { position: static; margin: 0 16px; text-align: left; }
+  .wheel {
+    position: relative;
+    inset: auto;
+    flex: 1 1 auto;
+    min-height: 300px;
+    margin: 12px 0 20px;
+    touch-action: pan-y;
+    /* Края колеса растворяются, не доходя до заголовка и названия */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
+  }
+  .wheel__item { height: 24px; font-size: 15px; line-height: 24px; letter-spacing: -0.15px; }
+  .ventures__panel {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    max-width: none;
+    margin: 0 16px;
+    transform: none;
+  }
+  .venture__title { font-size: 36px; }
+  .venture__text { margin-top: 14px; font-size: 15px; line-height: 21px; }
+  .ventures__foot { display: flex; justify-content: flex-end; margin-top: 20px; }
+  .ventures__num { right: auto; left: 16px; bottom: 24px; line-height: 44px; }
+
+  .menu { padding: 12px 10px 31px 20px; }
+  .menu__brand { width: auto; }
+  .menu__lang { width: auto; margin-left: auto; margin-right: 6px; order: 2; font-size: 14px; }
+  .menu__close { order: 3; width: 44px; }
+  .menu__link { font-size: 34px; gap: 12px; }
+  .menu__bottom { padding-right: 6px; }
+  .menu__cta { width: 100%; justify-content: space-between; }
+}
+
+/* ===================== АНИМАЦИИ ПОЯВЛЕНИЯ ===================== */
+/* Скрытое состояние только при включённом JS (класс .js на <html>). */
+
+.js .hero__media img {
+  opacity: 0;
+  scale: 1.08;
+  transition: opacity 900ms ease, scale 1800ms var(--ease-out);
+}
+
+.js [data-intro] {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 900ms ease var(--d, 0ms), translate 900ms var(--ease-out) var(--d, 0ms);
+}
+
+.js [data-intro-line] {
+  translate: 0 105%;
+  transition: translate 1100ms var(--ease-mask) var(--d, 0ms);
+}
+
+.js.is-loaded .hero__media img { opacity: 1; scale: 1; }
+.js.is-loaded [data-intro] { opacity: 1; translate: none; }
+.js.is-loaded [data-intro-line] { translate: none; }
+
+.js [data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 900ms ease var(--d, 0ms), translate 900ms var(--ease-out) var(--d, 0ms);
+}
+
+/* Строки Founder, / Principal, / Investor / & Curator прокручиваются побуквенно снизу */
+.js [data-roll] .roll-char {
+  translate: 0 110%;
+  transition: translate 900ms var(--ease-mask) calc(var(--d, 0ms) + var(--i, 0) * 28ms);
+}
+.js.is-loaded [data-roll] .roll-char { translate: none; }
+/* Проявление заголовков: буквы выезжают снизу из-под маски слова, как Founder, / Principal, … */
+.split-word {
+  display: inline-block;
+  text-indent: 0; /* иначе отступ первой строки заголовка наследуется каждым словом */
+  /* Маска без изменения размеров слова: переносы и межстрочный как в макете,
+     а хвосты и наклон курсива дорисовываются за краем */
+  overflow: clip;
+  overflow-clip-margin: 0.28em;
+  /* Низкий блок не раздвигает строки (курсив Newsreader выше Inter) — межстрочный задаёт сам заголовок */
+  line-height: 0.8;
+}
+.split-char { display: inline-block; white-space: pre; text-indent: 0; }
+.js [data-reveal="split"] { opacity: 1; translate: none; }
+.js [data-reveal="split"] .split-char {
+  translate: 0 1.4em;
+  transition: translate 900ms var(--ease-mask) calc(var(--d, 0ms) + var(--i, 0) * 14ms);
+}
+.js [data-reveal="split"].is-visible .split-char { translate: none; }
+
+/* Повтор прокрутки при смене языка */
+.js.is-loaded [data-roll].is-replay .roll-char { translate: 0 110%; transition: none; }
+
+/* Фото: сначала поднимается тёмно-зелёная подложка, следом по ней — фото.
+   Маски на детях figure: clip-path на самом наблюдаемом элементе ломает IntersectionObserver. */
+.js [data-reveal="photo"] {
+  opacity: 1;
+  translate: none;
+}
+
+.js [data-reveal="photo"]::before {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 900ms var(--ease-mask) var(--d, 0ms);
+}
+
+.js [data-reveal="photo"] img {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.15;
+  transition: clip-path 1300ms var(--ease-mask) calc(var(--d, 0ms) + 350ms), scale 1700ms var(--ease-out) calc(var(--d, 0ms) + 350ms);
+}
+
+/* Цитата не «проявляется», а пишется (script.js) */
+.js [data-reveal="quote"] { opacity: 1; translate: none; }
+.js .quote__svg { visibility: hidden; }
+.js .quote__svg.is-ready { visibility: visible; }
+
+.js [data-reveal].is-visible { opacity: 1; translate: none; }
+.js [data-reveal="photo"].is-visible::before,
+.js [data-reveal="photo"].is-visible img { clip-path: inset(0 0 0 0); }
+.js [data-reveal="photo"].is-visible img { scale: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero__media img,
+  .js [data-intro],
+  .js [data-intro-line],
+  .js [data-reveal],
+  .js [data-reveal="photo"] img,
+  .js [data-reveal="photo"]::before,
+  .js [data-roll] .roll-char,
+  .js [data-reveal="split"] .split-char,
+  .menu, .menu__label > span, .menu__bottom, .menu__close svg,
+  .venture__line > *,
+  .venture__fade {
+    animation: none;
+    opacity: 1;
+    translate: none;
+    scale: 1;
+    clip-path: none;
+    transition: none;
+  }
+}

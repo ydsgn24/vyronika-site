@@ -1,0 +1,346 @@
+// Global Ventures & Ecosystems: колесо из 22 брендов и карточка выбранного.
+// Десктоп: секция закреплена, прокрутка страницы вращает колесо.
+// Мобильный: стрелки, свайп влево/вправо, тап по названию.
+(() => {
+  // Порядок 01–22 как в брифе. Описания брендов ждём от клиента — пока у всех одинаковая заготовка.
+  const BRANDS = [
+    'GIIG Global',
+    'The Sortzaile',
+    'V12 Advisory',
+    'NLI Capital',
+    'Wellnester',
+    'World Proficare',
+    'Veqvion',
+    'W-ON | Wealth On & Up',
+    'Vitaguru',
+    'Vitacode',
+    'The Auctoria',
+    'Auctoria Stars',
+    'Proficare Academy',
+    'Reon',
+    'The Provenance',
+    'Equivium',
+    'Vera de la Vera',
+    'Vera Sortzaile',
+    'Sortzaile Life',
+    'Sortzaile Experiences & Events',
+    'Global Media Network',
+    'Global Content Studio',
+  ];
+
+  const section = document.querySelector('.ventures');
+  if (!section) return;
+  const stage = section.querySelector('.ventures__stage');
+  const wheel = section.querySelector('.wheel');
+  const panel = section.querySelector('.ventures__panel');
+  const card = section.querySelector('.venture');
+  const label = section.querySelector('.ventures__label');
+
+  const N = BRANDS.length;
+  const COPIES = 3; // колесо бесконечное: за последним брендом снова идёт первый
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobileMq = window.matchMedia('(max-width: 1023px)');
+  const lang = () => (window.siteI18n ? window.siteI18n.lang : 'en');
+  const mod = (n, m) => ((n % m) + m) % m;
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  /* ---------- Колесо ---------- */
+  const items = [];
+  for (let k = 0; k < N * COPIES; k++) {
+    const i = k % N;
+    const copy = Math.floor(k / N);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wheel__item';
+    b.textContent = BRANDS[i];
+    b.dataset.index = i;
+    if (copy !== 1) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+    wheel.appendChild(b);
+    items.push({ el: b, i, v: i + (copy - 1) * N });
+  }
+
+  let geo = null;
+  function measure() {
+    const mobile = mobileMq.matches;
+    const W = stage.clientWidth;
+    const H = wheel.clientHeight;
+    const base = items.slice(N, 2 * N).map((it) => it.el.offsetWidth);
+    const maxW = Math.max(...base);
+    const itemH = items[0].el.offsetHeight;
+    if (mobile) {
+      // Постоянный центр: место выбранного названия рассчитано по самому длинному, оно встаёт по центру экрана.
+      const R = 360;
+      const step = 6.5;
+      const scale = 1.3;
+      const x = Math.max(16, (W - maxW * scale) / 2);
+      const maxDeg = Math.min(60, (Math.asin(Math.min(1, (H / 2 + itemH) / R)) * 180) / Math.PI);
+      geo = { mobile, R, step, cx: x - R, cy: H / 2, itemH, scale, maxDeg };
+    } else {
+      const scale = 22 / 15;
+      const R = Math.max(360, H * 0.56);
+      const panelLeft = panel.offsetLeft;
+      const x = Math.min(W * 0.364, panelLeft - 56 - maxW * scale);
+      geo = { mobile, R, step: 5.5, cx: x - R, cy: H / 2, itemH, scale, maxDeg: 80 };
+    }
+  }
+
+  let pos = 0;      // показанное положение колеса (дробное)
+  let target = 0;   // куда колесо едет
+  let active = -1;
+
+  function render() {
+    const { R, step, cy, itemH, maxDeg } = geo;
+    const { cx } = geo;
+    for (const it of items) {
+      const o = mod(it.v - pos + N * 1.5, N * COPIES) - N * 1.5; // ближайшее смещение от активного
+      const deg = o * step;
+      const el = it.el;
+      if (Math.abs(deg) > maxDeg) {
+        if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden';
+        continue;
+      }
+      const near = Math.max(0, 1 - Math.abs(o));
+      const s = 1 + (geo.scale - 1) * near;
+      el.style.visibility = '';
+      el.style.transform = `translate(${cx.toFixed(2)}px, ${(cy - itemH / 2).toFixed(2)}px) rotate(${deg.toFixed(3)}deg) translateX(${R}px) scale(${s.toFixed(4)})`;
+      el.style.setProperty('--near', near.toFixed(3));
+      el.style.opacity = (1 - 0.65 * (Math.abs(deg) / maxDeg) ** 1.5).toFixed(3);
+    }
+  }
+
+  /* ---------- Карточка бренда ---------- */
+  function titleHtml(name) {
+    let first;
+    let rest;
+    if (name.includes(' | ')) {
+      const [a, b] = name.split(' | ');
+      first = `${a} |`;
+      rest = b;
+    } else {
+      const words = name.split(' ');
+      if (words.length === 1) { first = ''; rest = name; } else { first = words[0]; rest = words.slice(1).join(' '); }
+    }
+    const lines = [];
+    if (first) lines.push(`<span class="venture__line"><span style="--d: 0ms">${esc(first)}</span></span>`);
+    lines.push(`<span class="venture__line"><span style="--d: ${first ? 90 : 0}ms">${esc(rest)}</span></span>`);
+    return lines.join('');
+  }
+
+  const PLACEHOLDER = {
+    en: '[Brand description from the client: two or three sentences about what the company does, the markets it works in and its role in the portfolio]',
+    uk: '[Опис бренду від клієнта: два-три речення про те, чим займається компанія, на яких ринках працює і яку роль відіграє в портфелі]',
+  };
+
+  function cardHtml(i, l) {
+    return `<h3 class="venture__title">${titleHtml(BRANDS[i])}</h3>`
+      + `<p class="venture__text venture__fade" style="--d: 160ms">${PLACEHOLDER[l] || PLACEHOLDER.en}</p>`;
+  }
+
+  const numEl = section.querySelector('.ventures__num');
+  const numHtml = (i) => `${String(i + 1).padStart(2, '0')}<span> / ${N}</span>`;
+
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    card.innerHTML = cardHtml(i, lang());
+    numEl.innerHTML = numHtml(i);
+    for (const it of items) {
+      if (it.i === i && it.v === i) it.el.setAttribute('aria-current', 'true');
+      else it.el.removeAttribute('aria-current');
+    }
+  }
+
+  // Высота карточки — по самому длинному бренду, чтобы логотип и стрелки не прыгали.
+  function fitCardHeight() {
+    const probe = card.cloneNode(false);
+    probe.removeAttribute('aria-live');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;visibility:hidden;left:0;right:0;min-height:0;';
+    probe.classList.add('is-probe');
+    card.parentNode.appendChild(probe);
+    probe.style.width = `${card.clientWidth}px`;
+    let max = 0;
+    for (let i = 0; i < N; i++) {
+      probe.innerHTML = cardHtml(i, lang());
+      max = Math.max(max, probe.offsetHeight);
+    }
+    probe.remove();
+    card.style.minHeight = `${Math.ceil(max)}px`;
+  }
+
+  /* ---------- Движение ---------- */
+  let raf = 0;
+  function tick() {
+    raf = 0;
+    const k = reduceMotion ? 1 : (geo.mobile ? 0.14 : 0.16);
+    pos += (target - pos) * k;
+    if (Math.abs(target - pos) < 0.001) pos = target;
+    render();
+    setActive(mod(Math.round(pos), N));
+    if (pos !== target) raf = requestAnimationFrame(tick);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+  // Ближайший путь по кругу.
+  function goTo(i, v) {
+    const o = mod(v - target + N * 1.5, N * COPIES) - N * 1.5;
+    target = Math.round(target + o);
+    kick();
+  }
+
+  const step = (d) => { target = Math.round(target) + d; kick(); };
+
+  // Десктоп: колёсико мыши листает бренды только над колесом (левая часть).
+  // Справа — обычная прокрутка страницы к следующему блоку.
+  let wheelAcc = 0;
+  let snapTimer = 0;
+  stage.addEventListener('wheel', (e) => {
+    if (geo.mobile || e.ctrlKey) return;
+    const top = section.getBoundingClientRect().top;
+    if (Math.abs(top) > window.innerHeight * 0.25) return; // блок ещё не на экране — листаем страницу
+    const panelLeft = panel.getBoundingClientRect().left;
+    if (e.clientX >= panelLeft - 24) return;
+    e.preventDefault();
+    const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+    wheelAcc += dy;
+    // Шаг колеса — примерно 100px прокрутки; трекпад листает плавно, мышь — по одному бренду.
+    const steps = wheelAcc / 100;
+    if (Math.abs(steps) >= 1) {
+      const n = Math.trunc(steps);
+      target = Math.round(target) + n;
+      wheelAcc -= n * 100;
+      kick();
+    }
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(() => { wheelAcc = 0; }, 180);
+  }, { passive: false });
+
+  wheel.addEventListener('click', (e) => {
+    const b = e.target.closest('.wheel__item');
+    if (!b) return;
+    const it = items.find((x) => x.el === b);
+    goTo(it.i, it.v);
+  });
+
+  section.querySelectorAll('[data-step]').forEach((b) => {
+    b.addEventListener('click', () => step(Number(b.dataset.step)));
+  });
+
+  wheel.addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    step(d);
+  });
+
+  // Свайп по секции на мобильном: влево — следующий, вправо — предыдущий.
+  let sx = null;
+  let sy = 0;
+  stage.addEventListener('touchstart', (e) => {
+    if (!geo.mobile) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // Переход About → Ventures «ступенями»: снизу About поднимаются зелёные колонки, левая раньше остальных.
+  // Каждая цифра едет вверх на своей ступеньке, а всё, что выше в блоке, поднимается вместе с самой высокой.
+  const about = document.querySelector('.about');
+  const stairs = about && about.querySelector('.stairs');
+  const statItems = about ? [...about.querySelectorAll('.stat')] : [];
+  const lifted = about ? [...about.querySelectorAll('.about__grid, .quote--desktop')] : [];
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const smooth = (x) => x * x * (3 - 2 * x);
+  let cols = [];
+
+  function buildStairs() {
+    if (!stairs) return;
+    statItems.forEach((el) => { el.style.transform = ''; });
+    // Позиции цифр относительно блока About (без сдвигов).
+    const box = about.getBoundingClientRect();
+    // На мобайле страница масштабирована (zoom): экранные px → px макета.
+    const z = box.width / about.offsetWidth || 1;
+    const rects = statItems.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { el, left: Math.round((r.left - box.left) / z), bottom: (r.bottom - box.top) / z };
+    });
+    // Колонки по позициям цифр: край ступени — левее цифры на поле (как на видео).
+    const lefts = [...new Set(rects.map((r) => r.left))].sort((x, y) => x - y);
+    const W = about.clientWidth;
+    const H = about.offsetHeight;
+    const gutter = geo && geo.mobile ? 16 : 40;
+    const edges = lefts.map((x, k) => (k === 0 ? 0 : Math.max(0, x - gutter)));
+    stairs.innerHTML = '';
+    cols = edges.map((x, k) => {
+      const el = document.createElement('span');
+      el.className = 'stairs__col';
+      const right = k < edges.length - 1 ? edges[k + 1] : W;
+      el.style.left = `${x}px`;
+      el.style.width = `${right - x + 1}px`; // +1 — без щелей между колонками
+      stairs.appendChild(el);
+      const mine = rects.filter((r) => r.left === lefts[k]);
+      // Насколько ступень вырастет, прежде чем упрётся в нижнюю цифру колонки (зазор 24px).
+      const free = Math.max(0, H - Math.max(...mine.map((r) => r.bottom)) - 24);
+      return { el, x, right, free, stats: mine.map((r) => r.el) };
+    });
+  }
+
+  function blend() {
+    const vh = window.innerHeight;
+    const top = section.getBoundingClientRect().top;
+    stage.style.setProperty('--glow', smooth(clamp01(1 - top / (vh * 0.3))).toFixed(4));
+    // Содержимое зелёного блока проявляется, когда ступени почти закрыли About.
+    const enter = smooth(clamp01((vh * 0.4 - top) / (vh * 0.4)));
+    stage.style.setProperty('--enter', enter.toFixed(4));
+    if (enter > 0.35) label.classList.add('is-visible');
+    if (!stairs || !cols.length) return;
+
+    // Начинаем, когда низ About на нижней кромке экрана; заканчиваем, когда зелёный блок на 25% высоты.
+    const p = clamp01((vh - top) / (vh * 0.75));
+    const H = about.offsetHeight;
+    const n = cols.length;
+    const lag = 0.14;
+    let maxPush = 0;
+    cols.forEach((c, k) => {
+      const h = smooth(clamp01((p - k * lag) / (1 - (n - 1) * lag))) * H;
+      c.el.style.height = `${h.toFixed(1)}px`;
+      const push = Math.max(0, h - c.free);
+      maxPush = Math.max(maxPush, push);
+      for (const s of c.stats) s.style.transform = push ? `translateY(${(-push).toFixed(1)}px)` : '';
+    });
+    for (const el of lifted) el.style.transform = maxPush ? `translateY(${(-maxPush).toFixed(1)}px)` : '';
+  }
+
+  window.addEventListener('scroll', blend, { passive: true });
+  window.addEventListener('resize', () => { buildStairs(); blend(); });
+  buildStairs();
+  blend();
+
+  function layout() {
+    measure();
+    fitCardHeight();
+    target = Math.round(pos);
+    render();
+  }
+  window.addEventListener('resize', layout);
+  mobileMq.addEventListener('change', layout);
+  window.addEventListener('site:lang', () => {
+    const i = active;
+    active = -1;
+    setActive(i);
+    fitCardHeight();
+  });
+
+  setActive(0);
+  layout();
+  pos = target;
+  render();
+  setActive(mod(Math.round(pos), N));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); buildStairs(); blend(); });
+})();
