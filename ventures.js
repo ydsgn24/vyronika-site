@@ -95,7 +95,8 @@
       const o = mod(it.v - pos + N * 1.5, N * COPIES) - N * 1.5; // ближайшее смещение от активного
       const deg = o * step;
       const el = it.el;
-      if (Math.abs(deg) > maxDeg) {
+      const outside = !geo.mobile && Math.abs(o - (it.i - pos)) > 0.5; // десктоп: без повторов по кругу
+      if (outside || Math.abs(deg) > maxDeg) {
         if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden';
         continue;
       }
@@ -182,32 +183,58 @@
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
   // Ближайший путь по кругу.
+  // Мобайл — бесконечный круг (ближайший путь); десктоп — конечный список 01–22.
   function goTo(i, v) {
-    const o = mod(v - target + N * 1.5, N * COPIES) - N * 1.5;
-    target = Math.round(target + o);
+    if (geo.mobile) {
+      const o = mod(v - target + N * 1.5, N * COPIES) - N * 1.5;
+      target = Math.round(target + o);
+    } else {
+      target = i;
+    }
     kick();
   }
 
-  const step = (d) => { target = Math.round(target) + d; kick(); };
+  const step = (d) => {
+    const next = Math.round(target) + d;
+    target = geo.mobile ? next : Math.min(N - 1, Math.max(0, next));
+    kick();
+  };
 
   // Десктоп: колёсико мыши листает бренды только над колесом (левая часть).
   // Справа — обычная прокрутка страницы к следующему блоку.
   let wheelAcc = 0;
+  let aligning = false;
   let snapTimer = 0;
   stage.addEventListener('wheel', (e) => {
     if (geo.mobile || e.ctrlKey) return;
-    const top = section.getBoundingClientRect().top;
-    if (Math.abs(top) > window.innerHeight * 0.25) return; // блок ещё не на экране — листаем страницу
     const panelLeft = panel.getBoundingClientRect().left;
     if (e.clientX >= panelLeft - 24) return;
-    e.preventDefault();
+    const top = section.getBoundingClientRect().top;
+    if (Math.abs(top) > window.innerHeight * 0.35) return; // блок далеко — обычная прокрутка страницы
+    if (Math.abs(top) > 2) {
+      // Блок подъезжает: доводим его ровно до верха экрана, колесо пока не крутим.
+      const towards = (e.deltaY > 0 && top > 0) || (e.deltaY < 0 && top < 0);
+      if (!towards) return;
+      e.preventDefault();
+      if (!aligning) {
+        aligning = true;
+        window.scrollTo({ top: window.scrollY + top, behavior: reduceMotion ? 'auto' : 'smooth' });
+        setTimeout(() => { aligning = false; }, 600);
+      }
+      return;
+    }
     const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+    // На первом бренде вверх и на последнем вниз — отпускаем прокрутку страницы.
+    const at = Math.round(target);
+    if ((dy < 0 && at <= 0) || (dy > 0 && at >= N - 1)) { wheelAcc = 0; return; }
+    e.preventDefault();
+    if (aligning) return;
     wheelAcc += dy;
     // Шаг колеса — примерно 100px прокрутки; трекпад листает плавно, мышь — по одному бренду.
     const steps = wheelAcc / 100;
     if (Math.abs(steps) >= 1) {
       const n = Math.trunc(steps);
-      target = Math.round(target) + n;
+      target = Math.min(N - 1, Math.max(0, Math.round(target) + n));
       wheelAcc -= n * 100;
       kick();
     }
@@ -285,10 +312,17 @@
       el.style.width = `${right - x + 1}px`; // +1 — без щелей между колонками
       stairs.appendChild(el);
       const mine = rects.filter((r) => r.left === lefts[k]);
-      // Насколько ступень вырастет, прежде чем упрётся в нижнюю цифру колонки (зазор 24px).
-      const free = Math.max(0, H - Math.max(...mine.map((r) => r.bottom)) - 24);
+      // Насколько ступень вырастет, прежде чем упрётся в нижнюю цифру колонки (зазор 64px).
+      const free = Math.max(0, H - Math.max(...mine.map((r) => r.bottom)) - 64);
       return { el, x, right, free, stats: mine.map((r) => r.el) };
     });
+  }
+
+  const GAP = 64; // зазор между цифрой и ступенью
+  function layoutBottom(el) {
+    let y = el.offsetHeight;
+    for (let n = el; n && n !== about; n = n.offsetParent) y += n.offsetTop;
+    return y;
   }
 
   function blend() {
@@ -296,9 +330,10 @@
     const top = section.getBoundingClientRect().top;
     stage.style.setProperty('--glow', smooth(clamp01(1 - top / (vh * 0.3))).toFixed(4));
     // Содержимое зелёного блока проявляется, когда ступени почти закрыли About.
-    const enter = smooth(clamp01((vh * 0.4 - top) / (vh * 0.4)));
+    // Начинается вместе со ступенями (верх блока на 80% экрана) и заканчивается у верхнего края.
+    const enter = smooth(clamp01((vh * 0.8 - top) / (vh * 0.7)));
     stage.style.setProperty('--enter', enter.toFixed(4));
-    if (enter > 0.35) label.classList.add('is-visible');
+    if (enter > 0.2) label.classList.add('is-visible');
     if (!stairs || !cols.length) return;
 
     // Начинаем, когда низ About на нижней кромке экрана; заканчиваем, когда зелёный блок на 25% высоты.
@@ -310,7 +345,9 @@
     cols.forEach((c, k) => {
       const h = smooth(clamp01((p - k * lag) / (1 - (n - 1) * lag))) * H;
       c.el.style.height = `${h.toFixed(1)}px`;
-      const push = Math.max(0, h - c.free);
+      // Свободное место считаем по живой раскладке (без transform): высота About могла измениться после сборки.
+      const free = Math.max(0, H - Math.max(...c.stats.map(layoutBottom)) - GAP);
+      const push = Math.max(0, h - free);
       maxPush = Math.max(maxPush, push);
       for (const s of c.stats) s.style.transform = push ? `translateY(${(-push).toFixed(1)}px)` : '';
     });
@@ -325,7 +362,8 @@
   function layout() {
     measure();
     fitCardHeight();
-    target = Math.round(pos);
+    target = geo.mobile ? Math.round(pos) : mod(Math.round(pos), N);
+    if (!geo.mobile) pos = target;
     render();
   }
   window.addEventListener('resize', layout);

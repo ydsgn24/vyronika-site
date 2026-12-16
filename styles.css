@@ -230,7 +230,7 @@ a { color: inherit; text-decoration: none; }
 .about {
   position: relative;
   overflow: clip; /* поднятый ступенями контент уходит под верх блока */
-  padding: 120px 40px 50px;
+  padding: 120px 40px 64px;
   background: var(--linen);
   color: var(--racing-green);
 }
@@ -734,7 +734,7 @@ html.menu-open { overflow: hidden; }
   .pill__icon--desktop { display: none; }
   .pill__icon--mobile { display: block; }
 
-  .about { padding: 84px 16px 32px; }
+  .about { padding: 84px 16px 64px; }
   /* Цифры: две колонки, цифра под цифрой — и две ступени при переходе */
   .stats {
     display: grid;
@@ -874,7 +874,10 @@ html.menu-open { overflow: hidden; }
   /* Маска без изменения размеров слова: переносы и межстрочный как в макете,
      а хвосты и наклон курсива дорисовываются за краем */
   overflow: clip;
-  overflow-clip-margin: 0.28em;
+  /* Запас под хвосты и наклон курсива: поля внутри маски, компенсированные отрицательными отступами,
+     — размеры слова и переносы не меняются (overflow-clip-margin Safari не поддерживает) */
+  padding: 0.32em 0.14em 0.32em 0.04em;
+  margin: -0.32em -0.14em -0.32em -0.04em;
   /* Низкий блок не раздвигает строки (курсив Newsreader выше Inter) — межстрочный задаёт сам заголовок */
   line-height: 0.8;
 }
