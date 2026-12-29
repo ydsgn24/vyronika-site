@@ -287,6 +287,7 @@
   const cover = section.querySelector('.ventures__cover');
   const intro = section.classList.contains('ventures--intro');
   let HmaxB = 0;
+  let E0 = 0; // «Глава»: сдвиг содержимого в момент, когда экран прилип к верху; дальше он постоянный — его держит вёрстка
   const inner = section.querySelector(':scope > .pf');
   const glowEl = section.querySelector('.ventures__glow');
   const grainEl = section.querySelector('.ventures__grain');
@@ -364,7 +365,18 @@
     // а во время перехода draw() опускает его ровно на недостающую высоту — блок поднимается вместе со ступенями.
     HmaxB = stairs ? Math.min(H, vhNow() / z0) : 0;
     if (intro && inner) {
-      inner.style.marginTop = `${OV - stageH - HmaxB}px`;
+      // Сколько ступени ещё не доросли в момент прилипания (OV): эту часть сдвига отдаём вёрстке,
+      // чтобы после прилипания ни фон, ни содержимое, ни следующий блок скрипт уже не двигал —
+      // их ведёт браузер обычной прокруткой и sticky (так мы в прошлый раз и убрали тряску).
+      const vhS = vhNow();
+      const pPin = clamp01((vhS - OV * z0) / vhS);
+      const HmaxS = Math.min(H, vhS / z0);
+      const n = cols.length;
+      const lag = mobileMq.matches ? 0.1 : 0.14;
+      let mn = HmaxS;
+      for (let k = 0; k < n; k++) mn = Math.min(mn, smooth(clamp01((pPin - k * lag) / (1 - (n - 1) * lag))) * HmaxS);
+      E0 = Math.max(0, HmaxB - mn);
+      inner.style.marginTop = `${OV - stageH - HmaxB + E0}px`;
     }
   }
 
@@ -438,17 +450,15 @@
     // Где sticky держит сцену сам: не выше своего места в потоке (верх блока) — это важно, когда блок
     // короче экрана (свёрнутый список на телефоне); старая формула уводила сцену вверх и она прыгала.
     const natural = Math.max(sr.top, Math.min(0, sr.bottom - stageH * z));
-    // «Глава»: низ зелёного фона — ровно конец содержимого (низ блока + сдвиг содержимого).
-    // Фон держится у верха, пока содержимое не кончилось, потом уходит вместе с ним — без пустого
-    // зелёного экрана и без прыжка при коротком (свёрнутом) списке на телефоне.
-    const extraNow = intro && inner && top > 0 ? Math.max(0, HmaxB - minH) : 0;
-    const endB = sr.bottom + extraNow * z; // экранный верх следующего блока
-    const want = intro
-      ? (top > 0 ? top - lift * z : Math.min(0, endB - stageH * z))
-      : (top > 0 ? top - lift * z : natural);
-    // Лишний низ фона, заходящий на следующий блок, срезаем (а не поднимаем фон — иначе он закрывал цифры About)
+    // «Глава»: до прилипания содержимое догоняет ступени (сдвиг extraNow), после — стоит в вёрстке.
+    // После прилипания сцену держит sticky сам (want = natural): скрипт не двигает её против прокрутки.
+    const extraNow = intro && inner && top > 0 ? Math.max(0, HmaxB - minH - E0) : 0;
+    const pre = top > 0 ? top - lift * z : -1;
+    const want = intro ? (pre > 0.5 ? pre : natural) : (top > 0 ? pre : natural);
+    // Пока идут ступени, низ фона не заходит на следующий блок (тот идёт сразу за содержимым)
     if (intro) {
-      const cut = Math.max(0, (want + stageH * z - endB) / z);
+      const endB = sr.bottom + extraNow * z;
+      const cut = pre > 0.5 ? Math.max(0, (want + stageH * z - endB) / z) : 0;
       setVar(stage, 'clip-path', cut > 0.5 ? `inset(0 0 ${cut.toFixed(1)}px 0)` : 'none');
     }
     const shiftL = (want - natural) / z;

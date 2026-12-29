@@ -21,6 +21,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body { margin: 0; }
+html { background: var(--linen); } /* верхняя и нижняя полоски браузера — бежевые, не зелёные */
 
 body {
   background: var(--linen);
@@ -1325,8 +1326,11 @@ html.menu-open { overflow: hidden; }
 .invest-form > :not(.fx-bg):not(.fstairs) { position: relative; z-index: 1; }
 .invest-form { min-height: var(--fs, 0px); }
 /* Градиент формы начинается выше её края на запас самой высокой ступени; ступени вырезает clip-path (пишет script.js) */
-.invest-form > .fx-bg { top: calc(-1 * var(--fse, 0px)); will-change: clip-path; }
+.invest-form > .fx-bg { top: calc(-1 * var(--fse, 0px)); }
 .fstairs { display: none; }
+.fstairs:has(> span) { display: block; position: absolute; left: 0; right: 0; top: calc(-1 * var(--fse, 0px)); height: calc(var(--fse, 0px) + var(--fs, 0px)); z-index: 0; pointer-events: none; }
+.fstairs > span { position: absolute; top: 0; height: 100%; overflow: hidden; will-change: transform; }
+.fstairs > span > .fx-bg { will-change: transform; }
 
 /* ===================== ФУТЕР НА ГРАДИЕНТЕ ===================== */
 .footer { position: relative; overflow: hidden; background: var(--racing-green); }

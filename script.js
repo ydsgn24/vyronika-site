@@ -695,6 +695,20 @@ const siteForms = (() => {
     E = HC() - P;
     sec.style.setProperty('--fse', `${E}px`);
     last.delete(bg);
+    // Ступени — три колонки с копией того же градиента внутри; колонку двигаем вверх, копию — обратно,
+    // и градиент стоит на месте. Только transform: телефон не перерисовывает градиент с зерном каждый кадр
+    // (раньше ступени вырезал clip-path — это и давало рывки). Основной фон — ниже основания ступеней.
+    bg.style.clipPath = `inset(${E + P}px 0 0 0)`;
+    const bgH = bg.offsetHeight;
+    cols.forEach((c, k) => {
+      const right = k < 2 ? edges[k + 1] : W;
+      c.style.left = `${edges[k]}px`;
+      c.style.width = `${right - edges[k] + (k < 2 ? 1 : 0)}px`;
+      let inner = c.firstElementChild;
+      if (!inner) { inner = bg.cloneNode(true); inner.removeAttribute('style'); c.appendChild(inner); }
+      inner.style.cssText = `position:absolute;top:0;left:${-edges[k]}px;width:${W}px;height:${bgH}px;clip-path:none`;
+      last.delete(c); last.delete(inner);
+    });
     const grids = inv.querySelectorAll('.pcards');
     const grid = grids[grids.length - 1];
     const ir = inv.getBoundingClientRect();
@@ -736,8 +750,10 @@ const siteForms = (() => {
       push[k] = Math.max(0, h - free[k]);
       return (E + P - h).toFixed(1);
     });
-    const clip = `polygon(0 ${ys[0]}px, ${edges[1]}px ${ys[0]}px, ${edges[1]}px ${ys[1]}px, ${edges[2]}px ${ys[1]}px, ${edges[2]}px ${ys[2]}px, 100% ${ys[2]}px, 100% 100%, 0 100%)`;
-    if (last.get(bg) !== clip) { last.set(bg, clip); bg.style.clipPath = clip; }
+    cols.forEach((c, k) => {
+      tf(c, `translate3d(0, ${ys[k]}px, 0)`);
+      tf(c.firstElementChild, `translate3d(0, ${-ys[k]}px, 0)`);
+    });
     const maxPush = Math.max(...push);
     for (const it of items) {
       const v = Math.max(0, ...it.ks.map((k) => push[k]));
