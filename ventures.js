@@ -199,7 +199,7 @@
   let aligning = false;
   let snapTimer = 0;
   stage.addEventListener('wheel', (e) => {
-    if (geo.mobile || e.ctrlKey) return;
+    if (geo.mobile || e.ctrlKey || section.classList.contains('ventures--intro')) return; // в «главе» без колеса — обычная прокрутка
     const panelLeft = panel.getBoundingClientRect().left;
     if (e.clientX >= panelLeft - 24) return;
     const top = blockTop();
@@ -233,6 +233,7 @@
   }, { passive: false });
 
   wheel.addEventListener('click', (e) => {
+    if (geo.mobile) return; // на мобайле — только стрелки
     const b = e.target.closest('.wheel__item');
     if (!b) return;
     const it = items.find((x) => x.el === b);
@@ -250,64 +251,7 @@
     step(d);
   });
 
-  // Мобайл: колесо крутится пальцем вверх-вниз и следует за ним без задержки; после отпускания —
-  // докручивается по инерции до ближайшего бренда.
-  let drag = null;
-  wheel.addEventListener('touchstart', (e) => {
-    if (!geo.mobile || e.touches.length !== 1) return;
-    // Крутим колесо, только когда блок встал на весь экран и палец в левой части;
-    // справа (и пока блок подъезжает) палец листает страницу.
-    if (!wheel.classList.contains('is-locked')) return;
-    if (e.touches[0].clientX > window.innerWidth * 0.6) return;
-    const y = e.touches[0].clientY;
-    drag = { y0: y, p0: pos, y, t: performance.now(), v: 0, moved: false };
-  }, { passive: true });
-  wheel.addEventListener('touchmove', (e) => {
-    if (!drag) return;
-    e.preventDefault();
-    const y = e.touches[0].clientY;
-    const now = performance.now();
-    const z = wheel.getBoundingClientRect().height / wheel.offsetHeight || 1;
-    const per = (geo.R * geo.step * Math.PI) / 180 * z; // экранных px на один пункт
-    const dt = Math.max(1, now - drag.t);
-    drag.v = 0.8 * ((drag.y - y) / per / dt) + 0.2 * drag.v; // пунктов за мс
-    drag.y = y; drag.t = now;
-    if (Math.abs(y - drag.y0) > 4) drag.moved = true;
-    pos = target = drag.p0 + (drag.y0 - y) / per;
-    render();
-    setActive(mod(Math.round(pos), N));
-  }, { passive: false });
-  const endDrag = () => {
-    if (!drag) return;
-    const fling = Math.max(-6, Math.min(6, drag.v * 180));
-    if (drag.moved) {
-      target = Math.round(pos + fling);
-      kick();
-      wheel.dataset.dragged = '1';
-      setTimeout(() => { delete wheel.dataset.dragged; }, 350);
-    }
-    drag = null;
-  };
-  wheel.addEventListener('touchend', endDrag, { passive: true });
-  wheel.addEventListener('touchcancel', endDrag, { passive: true });
-  // Тап по пункту после перетаскивания не должен срабатывать как клик.
-  wheel.addEventListener('click', (e) => { if (wheel.dataset.dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
-
-  // Свайп по секции на мобильном: влево — следующий, вправо — предыдущий.
-  let sx = null;
-  let sy = 0;
-  stage.addEventListener('touchstart', (e) => {
-    if (!geo.mobile || e.target.closest('.wheel')) return;
-    sx = e.touches[0].clientX;
-    sy = e.touches[0].clientY;
-  }, { passive: true });
-  stage.addEventListener('touchend', (e) => {
-    if (sx === null) return;
-    const dx = e.changedTouches[0].clientX - sx;
-    const dy = e.changedTouches[0].clientY - sy;
-    sx = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) step(dx < 0 ? 1 : -1);
-  }, { passive: true });
+  // Мобайл: бренды переключаются только стрелками — палец по колесу просто листает страницу.
 
   // Переход About → Ventures «ступенями»: снизу About поднимаются зелёные колонки, левая раньше остальных.
   // Каждая цифра едет вверх на своей ступеньке, а всё, что выше в блоке, поднимается вместе с самой высокой.
@@ -341,21 +285,42 @@
   const zoomNow = () => (mobileMq.matches ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mz')) || 1) : 1);
   const blockTop = () => section.getBoundingClientRect().top + OV * zoomNow();
   const cover = section.querySelector('.ventures__cover');
+  const intro = section.classList.contains('ventures--intro');
+  let HmaxB = 0;
+  const inner = section.querySelector(':scope > .pf');
   const glowEl = section.querySelector('.ventures__glow');
   const grainEl = section.querySelector('.ventures__grain');
   const riders = [label, wheel, numEl, panel];
   let riderBase = riders.map(() => ''); // собственный transform из CSS (панель на десктопе центрируется сдвигом)
 
+  // Расчётная точка прилипания (экранные px от верха экрана до конца About): та же формула, что в draw().
+  function pinPoint(z) {
+    const vh = window.__vh || window.innerHeight;
+    if (!stairs || !cols.length) return 0;
+    const Hmax = Math.min(H, vh / z);
+    const n = cols.length;
+    const lag = mobileMq.matches ? 0.1 : 0.14;
+    for (let top = vh; top > 0; top -= 2) {
+      const p = clamp01((vh - top) / vh);
+      let minH = Hmax;
+      for (let k = 0; k < n; k++) minH = Math.min(minH, smooth(clamp01((p - k * lag) / (1 - (n - 1) * lag))) * Hmax);
+      if (labelOff + minH - 100 >= top / z) return top;
+    }
+    return 0;
+  }
+
   function buildStairs() {
     const z0 = zoomNow();
     const vhL = (window.__vh || window.innerHeight) / z0;
-    OV = Math.round(vhL);
     restL = Math.round(vhL * 0.3);
     exitL = Math.round(vhL * 0.9);
     REST = restL * z0;
-    section.style.setProperty('--ov', `${OV}px`);
     section.style.setProperty('--exit', `${restL + exitL}px`);
     stageH = stage.offsetHeight;
+    // Следующий блок подтягиваем на высоту сцены: он сам наезжает на закреплённый зелёный экран обычной прокруткой.
+    // Без этого после шторки оставался целый пустой экран бежевого, и только под ним начинался следующий блок.
+    const next = section.nextElementSibling;
+    if (next && !intro) { next.classList.add('after-ventures'); next.style.marginTop = `${-stageH}px`; }
     labelOff = layoutTop(label, stage);
     riderBase = riders.map((el) => {
       setTf(el, '');
@@ -389,6 +354,18 @@
       const free = Math.max(0, H - Math.max(...mine.map((r) => r.bottom)) - GAP);
       return { el, free, stats: mine.map((r) => r.el) };
     });
+    // OV — ровно та точка, где экран по расчёту встаёт к верху. Тогда sticky включается именно там,
+    // а до неё блок едет вместе со страницей: скрипт нигде не «держит» блок против скролла (это лагало).
+    OV = Math.round(pinPoint(z0) / z0);
+    section.style.setProperty('--ov', `${OV}px`);
+    // Вариант «глава»: содержимое (оглавление / линия времени) лежит внутри блока поверх закреплённого градиента.
+    // Начинается ровно там, где фон стал зелёным (OV), сцена с градиентом держится до конца блока.
+    // Заранее подтягиваем содержимое на полную высоту ступеней: после перехода оно стоит сразу под зелёной линией,
+    // а во время перехода draw() опускает его ровно на недостающую высоту — блок поднимается вместе со ступенями.
+    HmaxB = stairs ? Math.min(H, vhNow() / z0) : 0;
+    if (intro && inner) {
+      inner.style.marginTop = `${OV - stageH - HmaxB}px`;
+    }
   }
 
   function layoutLeft(el) {
@@ -458,14 +435,35 @@
     if (stairs && cols.length) lift = Math.max(-vh / z, Math.min(Math.max(0, top / z), labelOff + minH - 100));
     // Где блок должен стоять (экранные px) и где его держит sticky; разницу добираем сдвигом.
     // Когда блок у верха, разница = 0: держит браузер, скрипт не двигает — нет тряски.
-    const natural = Math.min(Math.max(0, sr.top), sr.bottom - stageH * z);
-    const want = top > 0 ? top - lift * z : natural;
+    // Где sticky держит сцену сам: не выше своего места в потоке (верх блока) — это важно, когда блок
+    // короче экрана (свёрнутый список на телефоне); старая формула уводила сцену вверх и она прыгала.
+    const natural = Math.max(sr.top, Math.min(0, sr.bottom - stageH * z));
+    // «Глава»: низ зелёного фона — ровно конец содержимого (низ блока + сдвиг содержимого).
+    // Фон держится у верха, пока содержимое не кончилось, потом уходит вместе с ним — без пустого
+    // зелёного экрана и без прыжка при коротком (свёрнутом) списке на телефоне.
+    const extraNow = intro && inner && top > 0 ? Math.max(0, HmaxB - minH) : 0;
+    const endB = sr.bottom + extraNow * z; // экранный верх следующего блока
+    const want = intro
+      ? (top > 0 ? top - lift * z : Math.min(0, endB - stageH * z))
+      : (top > 0 ? top - lift * z : natural);
+    // Лишний низ фона, заходящий на следующий блок, срезаем (а не поднимаем фон — иначе он закрывал цифры About)
+    if (intro) {
+      const cut = Math.max(0, (want + stageH * z - endB) / z);
+      setVar(stage, 'clip-path', cut > 0.5 ? `inset(0 0 ${cut.toFixed(1)}px 0)` : 'none');
+    }
     const shiftL = (want - natural) / z;
     setTf(stage, Math.abs(shiftL) > 0.05 ? `translate3d(0, ${shiftL.toFixed(1)}px, 0)` : '');
-    // Уход: бежевая шторка поднимается одним уровнем, содержимое уезжает вверх вместе с ней.
-    const e = top > 0 ? 0 : smooth(clamp01((-top / z - restL) / exitL));
+    // Уход: следующий блок наезжает одним уровнем, содержимое зелёного экрана уезжает вверх медленнее (параллакс).
+    if (intro && inner) {
+      // Содержимое всегда в 100px под зелёной линией (верх самой низкой ступени) и идёт вверх вместе с ней.
+      const extra = extraNow;
+      const tf = extra > 0.05 ? `translate3d(0, ${extra.toFixed(1)}px, 0)` : '';
+      setTf(inner, tf);
+      // Следующий блок идёт сразу за содержимым: сдвигаем его так же, иначе он вылезал посреди перехода
+      if (section.nextElementSibling) setTf(section.nextElementSibling, tf);
+    }
+    const e = top > 0 || intro ? 0 : smooth(clamp01((-top / z - restL) / exitL));
     const ch = e * stageH;
-    setTf(cover, `translate3d(0, ${(stageH - ch).toFixed(1)}px, 0)`);
     const ride = e ? `translate3d(0, ${(-ch * 0.6).toFixed(1)}px, 0)` : '';
     riders.forEach((r, k) => setTf(r, `${riderBase[k]} ${ride}`.trim()));
     const labelNow = want + labelOff * z;
@@ -483,7 +481,6 @@
     setVar(glowEl, 'opacity', glow.toFixed(3));
     setVar(grainEl, 'opacity', (0.05 * glow).toFixed(3));
     // Колесо ловит палец, когда сам блок (с учётом подъёма) стоит у верха экрана и полностью проявился.
-    wheel.classList.toggle('is-locked', mobileMq.matches && top <= 2 && -top <= REST && enter > 0.98);
     if (enter > 0.1) label.classList.add('is-visible');
   }
 

@@ -1,0 +1,118 @@
+/* Вариант 3: Portfolio линией времени + Strategic Investment вокруг GIIG Fund. Подключается после v2.css */
+
+/* ===== Линия времени: одна прямая линия по центру, бренды по очереди слева и справа ===== */
+.tl { position: relative; margin: 0; padding: 0; list-style: none; }
+/* Тусклая дорожка + яркая линия, которая «течёт» вниз со скроллом (--tl пишет script.js) */
+.tl::before, .tl::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; }
+.tl::before { background: rgba(243, 236, 223, 0.14); }
+.tl::after { background: var(--linen); transform: scaleY(var(--tl, 0)); transform-origin: top; will-change: transform; }
+.tl-item {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  align-items: start;
+  padding: 0 0 56px;
+}
+.tl-item__dot {
+  grid-column: 2; grid-row: 1; justify-self: center;
+  width: 11px; height: 11px; margin-top: 10px;
+  border-radius: 50%; background: var(--racing-green); border: 1px solid var(--linen);
+  transition: background-color 300ms ease;
+}
+.tl-item__dot { position: relative; z-index: 1; border-color: rgba(243, 236, 223, 0.35); transition: background-color 400ms ease, border-color 400ms ease, scale 500ms var(--ease-out); }
+.tl-item.is-on .tl-item__dot { background: var(--linen); border-color: var(--linen); scale: 1.15; }
+/* Бренд проявляется, когда до него дошла линия: выплывает к линии сбоку */
+.tl-item__body, .tl-item__year { opacity: 0; transition: opacity 700ms ease, translate 900ms var(--ease-out); }
+.tl-item--l .tl-item__body, .tl-item--r .tl-item__year { translate: -28px 0; }
+.tl-item--r .tl-item__body, .tl-item--l .tl-item__year { translate: 28px 0; }
+.tl-item.is-on .tl-item__body, .tl-item.is-on .tl-item__year { opacity: 1; translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tl::after { transform: none; }
+  .tl-item__body, .tl-item__year { opacity: 1; translate: none; transition: none; }
+}
+.tl-item__year { grid-row: 1; margin: 0; font-size: 22px; letter-spacing: -0.5px; color: var(--mint); opacity: 0.7; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.tl-item__body { grid-row: 1; }
+.tl-item--l .tl-item__body { grid-column: 1; text-align: right; }
+.tl-item--l .tl-item__year { grid-column: 3; }
+.tl-item--r .tl-item__body { grid-column: 3; }
+.tl-item--r .tl-item__year { grid-column: 1; text-align: right; }
+.tl-item__sector { margin: 0; font-size: 13px; color: var(--mint); opacity: 0.75; }
+.tl-item__sector span:first-child { font-variant-numeric: tabular-nums; margin-right: 6px; }
+.tl-item__name { margin: 8px 0 0; font-size: 34px; font-weight: 400; line-height: 1.04; letter-spacing: -1.3px; }
+.tl-item__sub { margin: 8px 0 0; font-size: 15px; line-height: 21px; }
+.tl-item__areas { margin: 6px 0 0; font-size: 13px; line-height: 19px; color: var(--mint); opacity: 0.65; }
+.tl-item--l .tl-item__areas, .tl-item--l .tl-item__sub { margin-left: auto; max-width: 440px; }
+.tl-item--r .tl-item__areas, .tl-item--r .tl-item__sub { max-width: 440px; }
+
+/* ===== Strategic Investment: GIIG Fund — точка входа, от неё прямые линии к фондам и проектам ===== */
+.hub {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 560px;
+  background: var(--racing-green); color: var(--linen);
+}
+.hub__media { position: relative; overflow: hidden; }
+.hub__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hub__body { position: relative; display: flex; flex-direction: column; padding: 56px 64px; }
+.hub__body > :not(.fx-bg) { position: relative; z-index: 1; }
+.hub__kicker { margin: 0; font-size: 13px; color: var(--mint); opacity: 0.8; }
+.hub__kicker span:first-child { margin-right: 6px; }
+.hub__name { margin: 16px 0 0; font-size: 88px; font-weight: 400; line-height: 0.95; letter-spacing: -4px; }
+.hub__sphere { margin: 14px 0 0; font-size: 16px; color: var(--mint); }
+.hub__text { margin: 28px 0 0; max-width: 480px; font-size: 17px; line-height: 26px; }
+.hub__facts { display: flex; gap: 48px; margin: 36px 0 40px; padding: 24px 0 0; border-top: 1px solid rgba(243, 236, 223, 0.2); }
+.hub__facts div { margin: 0; }
+.hub__facts dt { font-size: 13px; color: var(--mint); opacity: 0.8; }
+.hub__facts dd { margin: 6px 0 0; font-size: 44px; letter-spacing: -1.8px; line-height: 1; }
+.hub__ctas { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+
+
+.pcards--compact { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 24px; }
+.pcards--compact .pcard { grid-column: auto; }
+.pcard--compact .pcard__name { font-size: 26px; letter-spacing: -1px; }
+.pcard--compact .pcard__text { -webkit-line-clamp: 3; font-size: 14px; line-height: 20px; }
+.pcard--compact .pcard__cta { height: 40px; padding: 0 16px; font-size: 14px; }
+
+/* По 3 в ряд: первая ячейка — плитка-заголовок группы (Funds 2 + 2 карточки; Projects 11 + 11 = 4 ряда) */
+.pcards--three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 24px; margin-top: 56px; }
+.pcards--three .pcard { grid-column: auto; }
+.pcards--next { margin-top: 96px; }
+.ptile { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 4 / 3; padding: 0; }
+/* Заголовок группы — по верху ряда, описание — по низу слева */
+.ptile__title { margin: -8px 0 0; font-size: 56px; font-weight: 400; line-height: 1; letter-spacing: -2.4px; }
+/* Количество — маленькое, сразу за названием по нижнему краю строки */
+.ptile__count { margin-left: 8px; font-size: 14px; letter-spacing: 0; color: var(--muted-green); font-variant-numeric: tabular-nums; }
+.ptile__text { margin: 0; max-width: 340px; font-size: 15px; line-height: 22px; color: var(--graphite); }
+
+@media (max-width: 1023px) {
+  .pcards--three { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
+  .pcards--next { margin-top: 64px; }
+  .ptile { aspect-ratio: auto; gap: 14px; }
+  .ptile__title { margin: 0; }
+  .ptile__title { font-size: 36px; letter-spacing: -1.5px; }
+  .pcards--three .pcard__img { aspect-ratio: 16 / 9; }
+  .pcards--three .pcard__name { font-size: 24px; letter-spacing: -0.8px; }
+  .pcards--three .pcard__text, .pcards--three .pcard__status { display: none; }
+  .pcards--three .pcard__name { margin-bottom: 16px; }
+  .tl::before, .tl::after { left: 5px; }
+  .tl-item--l .tl-item__body, .tl-item--r .tl-item__body, .tl-item--l .tl-item__year, .tl-item--r .tl-item__year { translate: 20px 0; }
+  .tl-item, .tl-item--l, .tl-item--r { grid-template-columns: 11px minmax(0, 1fr); column-gap: 20px; padding-bottom: 40px; }
+  .tl-item__dot { grid-column: 1; margin-top: 4px; }
+  .tl-item--l .tl-item__year, .tl-item--r .tl-item__year { grid-column: 2; grid-row: 1; text-align: left; font-size: 15px; }
+  .tl-item--l .tl-item__body, .tl-item--r .tl-item__body { grid-column: 2; grid-row: 2; text-align: left; }
+  .tl-item--l .tl-item__areas, .tl-item--l .tl-item__sub { margin-left: 0; }
+  .tl-item__name { font-size: 28px; letter-spacing: -1.1px; }
+
+  .hub { grid-template-columns: 1fr; min-height: 0; }
+  .hub__media { aspect-ratio: 4 / 3; }
+  .hub__body { padding: 28px 20px 32px; }
+  .hub__name { font-size: 56px; letter-spacing: -2.5px; }
+  .hub__text { font-size: 15px; line-height: 22px; }
+  .hub__facts { gap: 28px; margin: 28px 0 28px; }
+  .hub__facts dd { font-size: 34px; }
+  .hub__group { margin: 44px 0 22px; font-size: 28px; }
+  .pcard--compact .pcard__name { font-size: 20px; letter-spacing: -0.6px; }
+  .pcard--compact .pcard__status { display: none; }
+  .pcard--compact .pcard__text { display: none; }
+  .pcard--compact .pcard__meta { margin-top: 12px; font-size: 12px; }
+  .pcard--compact .pcard__name { margin-bottom: 14px; }
+  .pcard--compact .pcard__cta { height: 36px; padding: 0 12px; font-size: 13px; }
+}

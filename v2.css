@@ -1,0 +1,115 @@
+/* Варианты 2 и 3: зелёный блок Portfolio (оглавление / линия времени). Карточки проектов — в styles.css */
+
+/* ===== Зелёный блок Portfolio в вариантах =====
+   Колесо спрятано. Сцена с градиентом и зерном остаётся закреплённым фоном на всю длину блока,
+   оглавление / линия времени прокручиваются прямо по ней (без второго тёмно-зелёного слоя). */
+.ventures.ventures--intro { height: auto; }
+.ventures--intro .wheel,
+.ventures--intro .ventures__num,
+.ventures--intro .ventures__panel { display: none; }
+.ventures--intro .ventures__label { visibility: hidden; } /* остаётся для расчёта перехода, заголовок — в .pf */
+.ventures--intro .ventures__stage { pointer-events: none; }
+
+.pf { position: relative; z-index: 3; will-change: transform; overflow-x: clip; padding: 100px 40px 120px; color: var(--linen); pointer-events: auto; }
+.pf__head { display: grid; justify-items: start; gap: 24px; margin-bottom: 96px; }
+.pf__title { margin: 0; font-size: 64px; font-weight: 400; line-height: 0.98; letter-spacing: -3.2px; }
+.pf__lead { margin: 0; max-width: 560px; font-size: 15px; line-height: 21px; color: var(--mint); opacity: 0.8; }
+
+/* ===== Вариант 2: оглавление по сферам ===== */
+.pf-group {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px;
+  padding: 40px 0 64px;
+  position: relative;
+  scroll-margin-top: 24px;
+}
+.pf-group:last-child { padding-bottom: 0; }
+.pf-group::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: rgba(243, 236, 223, 0.6);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1400ms var(--ease-mask);
+}
+.pf-group.is-drawn::before { transform: none; }
+.pf-row:last-child { border-bottom: 0; }
+.pf-group__aside { position: sticky; top: 32px; align-self: start; }
+.pf-group__num { margin: 0; font-size: 13px; color: var(--mint); opacity: 0.7; font-variant-numeric: tabular-nums; }
+.pf-group__name { margin: 12px 0 0; font-size: 36px; font-weight: 400; line-height: 1.04; letter-spacing: -1.4px; }
+.pf-group__count { margin: 14px 0 0; font-size: 14px; color: var(--mint); opacity: 0.7; }
+.pf-group__list { margin: 0; padding: 0; list-style: none; }
+.pf-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 40px;
+  padding: 22px 0 24px;
+  border-bottom: 1px solid rgba(243, 236, 223, 0.16);
+}
+.pf-row:first-child { padding-top: 0; }
+.pf-row__name {
+  grid-row: span 2; margin: 0;
+  font-size: 32px; font-weight: 400; line-height: 1.05; letter-spacing: -1.2px;
+}
+.pf-row__name sup { margin-left: 6px; font-size: 11px; letter-spacing: 0; vertical-align: super; line-height: 0; color: var(--mint); }
+.pf-row__sub { margin: 4px 0 0; font-size: 15px; line-height: 21px; color: var(--linen); }
+.pf-row__areas { margin: 0; font-size: 13px; line-height: 19px; color: var(--mint); opacity: 0.65; }
+
+@media (max-width: 1023px) {
+  .pf { padding: 72px 16px 72px; }
+  .pf__head { gap: 16px; margin-bottom: 56px; }
+  .pf__title { font-size: 36px; line-height: 1.05; letter-spacing: -1.8px; }
+  .pf-group { grid-template-columns: 1fr; gap: 20px; padding: 28px 0 44px; }
+  .pf-group__aside { position: static; }
+  .pf-group__name { font-size: 30px; letter-spacing: -1.1px; }
+  .pf-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0 20px; }
+  .pf-row__name { grid-row: auto; font-size: 26px; letter-spacing: -1px; }
+}
+
+
+/* ===== Мобайл: сферы раскрывашками вместо длинной ленты (варианты 2 и 3) ===== */
+.acc, .acc-close { display: none; }
+@media (max-width: 1023px) {
+  .pf .pf-group, .pf .tl { display: none; }
+  .pf__head { margin-bottom: 40px; }
+  /* Сферы — крупным списком, как в макете: открытая светлая и подчёркнута, остальные приглушены; в скобках — сколько брендов */
+  .acc { display: block; }
+  .acc__h { margin: 0; }
+  .acc__btn {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%;
+    padding: 9px 0; border: 0; background: none; color: rgba(205, 235, 220, 0.5);
+    font: inherit; font-size: 31px; font-weight: 400; line-height: 1.12; letter-spacing: -1.1px; text-align: left; cursor: pointer;
+    transition: color 300ms ease;
+  }
+  .acc__label {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+    padding-bottom: 3px; transition: background-size 500ms var(--ease-out);
+  }
+  .acc__item.is-open .acc__btn { color: var(--linen); }
+  .acc__item.is-open .acc__label { background-size: 100% 2px; }
+  .acc__btn:active .acc__label { opacity: 0.7; }
+  .acc__n { flex: none; margin-top: 3px; font-size: 15px; letter-spacing: 0; line-height: 1; font-variant-numeric: tabular-nums; }
+  .acc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 600ms cubic-bezier(0.33, 1, 0.68, 1); }
+  .acc__item.is-open .acc__panel { grid-template-rows: 1fr; }
+  .acc__list { min-height: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; transition: padding 600ms var(--ease-out); }
+  .acc__item.is-open .acc__list { padding: 6px 0 14px; }
+  .acc__row { padding: 14px 0 16px; border-top: 1px solid rgba(243, 236, 223, 0.1); opacity: 0; translate: 0 10px; transition: opacity 400ms ease, translate 500ms var(--ease-out); }
+  .acc__item.is-open .acc__row { opacity: 1; translate: none; }
+  .acc__item.is-open .acc__row:nth-child(2) { transition-delay: 50ms; }
+  .acc__item.is-open .acc__row:nth-child(3) { transition-delay: 100ms; }
+  .acc__item.is-open .acc__row:nth-child(n+4) { transition-delay: 150ms; }
+  .acc__row:last-child { padding-bottom: 26px; }
+  .acc__name { margin: 0; font-size: 20px; font-weight: 400; line-height: 1.15; letter-spacing: -0.6px; }
+  .acc__name sup { margin-left: 5px; font-size: 10px; letter-spacing: 0; vertical-align: super; line-height: 0; color: var(--mint); }
+  .acc__sub { margin: 4px 0 0; font-size: 14px; line-height: 20px; }
+  .acc__areas { margin: 4px 0 0; font-size: 12px; line-height: 18px; color: var(--mint); opacity: 0.65; }
+
+  /* «Свернуть»: маленькая кнопка внизу экрана, пока открытая сфера на экране */
+  .acc-close {
+    display: inline-flex; align-items: center; gap: 8px;
+    position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
+    height: 40px; padding: 0 16px; border: 0; border-radius: 20px;
+    background: var(--linen); color: var(--racing-green);
+    font: inherit; font-size: 14px; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(4, 26, 19, 0.25);
+    translate: -50% 12px; opacity: 0; pointer-events: none;
+    transition: opacity 300ms ease, translate 400ms var(--ease-out);
+  }
+  .acc-close.is-shown { opacity: 1; translate: -50% 0; pointer-events: auto; }
+  .acc-close[hidden] { display: none; }
+}

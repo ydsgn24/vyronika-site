@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;family=Newsreader:ital,opsz,wght@1,6..72,400&amp;display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=1798555402">
 <script>
 document.documentElement.classList.add('js');
 // Мобайл (< 1024): страница собирается ровно на 390px, как в Figma, и пропорционально масштабируется под ширину экрана.
@@ -68,7 +68,7 @@ document.documentElement.classList.add('js');
         <li class="menu__item" style="--i: 2"><a class="menu__link" href="#what-i-do"><span class="menu__num">03</span><span class="menu__label"><span data-i18n="nav.whatido">What I do</span></span></a></li>
         <li class="menu__item" style="--i: 3"><a class="menu__link" href="#portfolio"><span class="menu__num">04</span><span class="menu__label"><span data-i18n="nav.portfolio">Portfolio</span></span></a></li>
         <li class="menu__item" style="--i: 4"><a class="menu__link" href="#investments"><span class="menu__num">05</span><span class="menu__label"><span data-i18n="nav.investments">Investments</span></span></a></li>
-        <li class="menu__item" style="--i: 5"><a class="menu__link" href="#intellectual-property"><span class="menu__num">06</span><span class="menu__label"><span data-i18n="nav.ip">Intellectual property</span></span></a></li>
+        <li class="menu__item" style="--i: 5"><a class="menu__link" href="#intellectual-property"><span class="menu__num">06</span><span class="menu__label"><span data-i18n="nav.ip">Knowledge</span></span></a></li>
         <li class="menu__item" style="--i: 6"><a class="menu__link" href="#insights"><span class="menu__num">07</span><span class="menu__label"><span data-i18n="nav.insights">Insights &amp; media</span></span></a></li>
         <li class="menu__item" style="--i: 7"><a class="menu__link" href="#contact"><span class="menu__num">08</span><span class="menu__label"><span data-i18n="nav.contact">Contact</span></span></a></li>
     </ol>
@@ -85,8 +85,7 @@ document.documentElement.classList.add('js');
 <section class="hero" id="home">
   <div class="hero__media" aria-hidden="true">
     <picture>
-      <source media="(max-width: 1023px)" srcset="assets/hero-mobile.png">
-      <img src="assets/hero-desktop-1440x900.png" alt="">
+      <img src="assets/photo-hero.jpg" alt="">
     </picture>
   </div>
 
@@ -129,7 +128,7 @@ document.documentElement.classList.add('js');
     <div class="about__aside">
       <p class="eyebrow" data-reveal data-i18n="about.eyebrow">About me</p>
       <figure class="about__photo" data-reveal="photo" style="--d: 150ms">
-        <img src="assets/photo-wing-chair.png" alt="Vyeronika seated in a yellow wing chair in a library" data-i18n-attr="alt:about.photoAlt" loading="lazy">
+        <img src="assets/photo-about.jpg" alt="Vyeronika seated on a terrace by a fire" data-i18n-attr="alt:about.photoAlt" loading="lazy">
         <figcaption class="quote quote--mobile" data-reveal="quote" style="--d: 500ms"><svg class="quote__svg" data-write width="187" height="67" viewBox="0 0 187 67" role="img" aria-label="Цитата от Вероники"><path d="M24.262 3.95775e-05C24.8649 3.95775e-05 25.0621 0.278313 24.8534 0.834861C22.8475 2.81756 20.8995 4.53938 19.0096 6.00032C15.3573 9.10771 12.9166 11.3977 11.6875 12.8702C9.77439 14.563 8.19171 16.3544 6.93948 18.2444C5.69884 20.1227 5.81479 20.6503 7.28732 19.827C9.5251 18.7371 12.2557 17.1834 15.479 15.166C21.4967 12.0586 25.3635 9.51932 27.0795 7.54822C29.5492 4.19734 32.216 2.14507 35.0799 1.39141C36.2394 1.27546 36.9351 1.65229 37.167 2.5219C37.4568 3.26396 37.1438 4.13357 36.2278 5.13071C35.3234 6.11627 34.1697 6.98007 32.7668 7.72214C30.0304 8.85842 28.21 9.68745 27.3056 10.2092C25.1026 11.8673 23.7345 13.276 23.2011 14.4355C22.6793 15.5834 22.2735 16.4472 21.9837 17.0269C21.4619 18.1052 21.1372 19.0328 21.0097 19.8097L21.0619 21.0793C21.1894 21.775 21.1952 22.4649 21.0793 23.1489C20.9749 23.8214 20.7256 24.4823 20.3314 25.1316C19.9488 25.7809 19.3459 26.3549 18.5226 26.8535C17.3168 27.1665 16.4646 27.1723 15.966 26.8709C15.4674 26.5578 15.1196 26.1694 14.9225 25.7056C14.7253 25.2302 14.7833 24.5345 15.0964 23.6185C15.7457 22.1228 16.9921 21.0561 18.8357 20.4184L22.1402 12.8702L13.9311 17.7574L9.11349 20.5401L6.20901 22.1054C5.45535 22.4185 4.84663 22.4359 4.38284 22.1576C3.91905 21.8677 3.83209 21.1952 4.12195 20.1401C4.59734 18.3429 7.84387 14.5109 13.8615 8.64392C15.7863 6.96268 17.2704 5.55392 18.3139 4.41764C19.369 3.26976 15.9428 4.2785 8.03518 7.44386C5.3452 8.41782 3.22916 9.44975 1.68706 10.5397L1.02616 10.8875C0.342068 10.6092 0.301487 10.1396 0.904413 9.47874L1.42618 9.04394L2.88711 8.20912C12.4296 4.29009 19.5546 1.55373 24.262 3.95775e-05ZM29.9666 6.15685L29.3057 7.51343L31.4276 6.88732C33.6074 5.70465 34.8712 4.68432 35.2191 3.8263C35.5669 2.96829 35.0625 2.77698 33.7059 3.25236C32.361 3.71615 31.1145 4.68432 29.9666 6.15685ZM16.2617 24.4534C16.2964 25.578 16.8008 25.9607 17.7748 25.6012C18.598 25.0795 19.0444 24.1055 19.114 22.6794C18.6502 21.601 17.6994 22.1924 16.2617 24.4534ZM36.6626 14.3833C37.4974 14.1166 37.8511 14.4413 37.7235 15.3573C33.99 18.2212 32.187 19.827 32.3146 20.1749C31.9783 20.801 32.1406 21.1836 32.8016 21.3228C34.0306 21.1604 35.4973 20.6619 37.2018 19.827C38.9178 18.9806 39.7004 18.7777 39.5497 19.2183C39.1439 20.0763 37.7293 20.9923 35.306 21.9663C32.8943 22.9286 31.4971 23.1779 31.1145 22.7141C30.7319 22.2504 30.6449 21.2474 30.8536 19.7053L24.6794 22.5924C23.9142 22.8011 23.2649 22.8243 22.7315 22.662C22.2098 22.488 22.0184 21.9837 22.1576 21.1488C24.5577 17.4849 26.2563 15.4848 27.2535 15.1486C28.2506 14.8007 28.4883 15.0268 27.9665 15.8269C24.8823 18.9806 23.433 20.7836 23.6185 21.2358C23.8156 21.688 25.3983 21.1257 28.3666 19.5488C31.3348 17.9603 34.1002 16.2385 36.6626 14.3833ZM40.0541 14.3833L56.7853 14.7138C57.2375 15.0268 57.1969 15.3515 56.6635 15.6877C56.1302 16.024 54.1649 16.1457 50.7676 16.053L47.8631 15.9834C47.1211 16.0298 45.1905 15.8327 42.0715 15.3921C42.9643 16.3544 43.4107 17.9139 43.4107 20.0705C45.95 18.0646 47.7298 17.0617 48.7501 17.0617C49.1675 17.0965 49.2835 17.3168 49.098 17.7226L41.7411 23.0794C41.2773 23.0678 41.0512 22.8475 41.0628 22.4185L42.0715 21.0793C42.0715 17.9603 41.1788 15.8385 39.3932 14.7138C39.3584 14.4239 39.5787 14.3137 40.0541 14.3833ZM63.8813 14.279C64.9828 14.1746 65.7364 14.7949 66.1422 16.1399C65.8408 16.9979 65.3132 17.74 64.5595 18.3661H64.8552C66.177 17.3574 66.9481 17.2124 67.1684 17.9313C64.5827 19.3807 63.2146 20.4937 63.0638 21.2706C62.9131 22.0358 63.3247 22.2619 64.2987 21.9489L68.6989 20.1749C69.1279 20.3024 69.2264 20.5459 68.9945 20.9054C66.3509 22.3547 64.3798 23.0794 63.0812 23.0794C61.8754 22.9402 61.6783 22.0938 62.4899 20.5401C58.7216 22.233 56.2577 23.0794 55.0982 23.0794C54.2982 22.7895 54.0025 22.0648 54.2112 20.9054C56.878 16.5573 60.1014 14.3485 63.8813 14.279ZM57.6897 18.4705C55.8345 20.2213 55.0635 21.3112 55.3765 21.7402C55.6896 22.1692 56.9708 21.8967 59.2202 20.9228C61.4811 19.9372 63.058 18.6618 63.9508 17.0965C64.7856 16.0646 64.5074 15.5196 63.116 15.4616C61.3536 15.7051 59.5448 16.7081 57.6897 18.4705ZM69.3772 14.3833L86.1084 14.7138C86.5606 15.0268 86.52 15.3515 85.9866 15.6877C85.4533 16.024 83.488 16.1457 80.0907 16.053L77.1862 15.9834C76.4442 16.0298 74.5136 15.8327 71.3946 15.3921C72.2874 16.3544 72.7338 17.9139 72.7338 20.0705C75.2731 18.0646 77.0529 17.0617 78.0732 17.0617C78.4906 17.0965 78.6066 17.3168 78.4211 17.7226L71.0642 23.0794C70.6004 23.0678 70.3743 22.8475 70.3859 22.4185L71.3946 21.0793C71.3946 17.9603 70.5019 15.8385 68.7163 14.7138C68.6815 14.4239 68.9018 14.3137 69.3772 14.3833ZM93.2044 14.279C94.3059 14.1746 95.0595 14.7949 95.4653 16.1399C95.1639 16.9979 94.6363 17.74 93.8827 18.3661H94.1783C95.5001 17.3574 96.2712 17.2124 96.4915 17.9313C93.9058 19.3807 92.5377 20.4937 92.3869 21.2706C92.2362 22.0358 92.6478 22.2619 93.6218 21.9489L98.022 20.1749C98.451 20.3024 98.5495 20.5459 98.3176 20.9054C95.674 22.3547 93.7029 23.0794 92.4043 23.0794C91.1985 22.9402 91.0014 22.0938 91.813 20.5401C88.0447 22.233 85.5808 23.0794 84.4213 23.0794C83.6213 22.7895 83.3256 22.0648 83.5343 20.9054C86.2011 16.5573 89.4245 14.3485 93.2044 14.279ZM87.0128 18.4705C85.1576 20.2213 84.3866 21.3112 84.6996 21.7402C85.0127 22.1692 86.2939 21.8967 88.5433 20.9228C90.8043 19.9372 92.3811 18.6618 93.2739 17.0965C94.1087 16.0646 93.8305 15.5196 92.4391 15.4616C90.6767 15.7051 88.8679 16.7081 87.0128 18.4705ZM35.6539 43.2964C38.2279 42.8905 39.5787 43.3659 39.7062 44.7225C40.0541 45.8936 38.1699 47.4647 34.0538 49.4358C29.9376 51.4069 27.468 52.3866 26.6447 52.375C25.8215 52.3634 25.2882 52.2185 25.0447 51.9402C24.8128 51.6504 24.7606 51.1286 24.8881 50.3749C25.0157 49.6213 26.1983 48.3575 28.4361 46.5835C30.6739 44.7979 33.0798 43.7022 35.6539 43.2964ZM26.9578 49.401C25.9491 50.6184 26.2331 51.0938 27.81 50.8271C29.3985 50.5605 32.6276 48.972 37.4974 46.0617L37.8627 45.7313C38.338 44.9892 37.9612 44.537 36.7322 44.3747C35.5031 44.2123 33.8161 44.7051 31.6711 45.853C29.5376 46.9893 27.9665 48.1719 26.9578 49.401ZM38.3496 43.3833L55.0808 43.7138C55.533 44.0268 55.4925 44.3515 54.9591 44.6877C54.4257 45.024 52.4604 45.1457 49.0632 45.053L46.1587 44.9834C45.4166 45.0298 43.4861 44.8327 40.3671 44.3921C41.2599 45.3544 41.7063 46.9139 41.7063 49.0705C44.2456 47.0646 46.0254 46.0617 47.0457 46.0617C47.4631 46.0965 47.5791 46.3168 47.3935 46.7226L40.0367 52.0794C39.5729 52.0678 39.3468 51.8475 39.3584 51.4185L40.3671 50.0793C40.3671 46.9603 39.4743 44.8385 37.6887 43.7138C37.654 43.4239 37.8743 43.3137 38.3496 43.3833ZM79.7429 30.9827C80.2994 30.8436 80.6241 30.9132 80.7168 31.1914C80.8096 31.4581 80.856 31.6552 80.856 31.7828C80.3574 32.1538 80.0037 32.4901 79.795 32.7915C79.5863 33.093 79.6095 33.2031 79.8646 33.122C80.6415 32.4495 81.3603 32.0553 82.0212 31.9393C82.7053 31.6262 83.3372 31.4175 83.917 31.3132C84.23 31.3132 84.5721 31.2668 84.9431 31.1741L85.3953 31.1914C85.9403 31.1451 86.4098 31.2958 86.8041 31.6436C87.1055 31.7596 87.3142 31.9973 87.4302 32.3567C87.465 32.7741 87.436 33.093 87.3432 33.3133C87.2621 33.522 87.1519 33.7829 87.0128 34.0959C86.8504 34.3626 86.7113 34.5829 86.5954 34.7568C86.4794 34.9887 86.2591 35.238 85.9345 35.5047C85.7142 35.8409 85.4359 36.1482 85.0996 36.4265C84.775 36.6931 84.201 37.1222 83.3778 37.7135C82.6937 38.2468 82.1894 38.6005 81.8647 38.7744L80.6299 39.5744C80.1777 39.8759 79.7197 40.16 79.2559 40.4267C78.8037 40.6817 78.224 40.9194 77.5167 41.1397L79.1168 40.931C79.5458 40.8847 80.0791 40.9194 80.7168 41.0354C81.3661 41.1513 81.8067 41.3368 82.0386 41.5919C82.3401 41.6847 82.5836 41.8876 82.7691 42.2007C82.9546 42.5137 83.0358 43.0065 83.0126 43.679C82.8503 44.4326 82.5082 45.0472 81.9865 45.5225L81.3082 46.253C80.9951 46.5545 80.7458 46.7806 80.5603 46.9313C80.4096 47.0241 80.0385 47.2734 79.4472 47.6792C79.0182 48.0386 78.6182 48.3053 78.2471 48.4792C77.7949 48.885 76.9137 49.3024 75.6035 49.7314L74.7687 49.9401C74.0383 50.1373 73.0933 50.2416 71.9338 50.2532L70.9251 50.1662L70.4903 50.1141L70.1946 50.0619L69.7598 50.0271C69.0989 49.9807 68.7684 49.7546 68.7684 49.3488L68.6989 49.2966C68.7916 48.9836 69.0699 48.827 69.5337 48.827H69.7598L70.6642 48.9314L70.9772 48.9488H71.0642L71.5512 49.0531L71.9164 49.0358H72.386L72.9599 49.0531C73.76 48.9488 74.647 48.7343 75.6209 48.4096L75.8818 48.3401C75.8586 48.2937 76.0905 48.2067 76.5775 48.0792C76.6587 47.9748 77.1225 47.7255 77.9689 47.3313L78.8906 46.6704C79.6095 46.1023 80.1661 45.5399 80.5603 44.9834C80.7922 44.7631 81.0009 44.4964 81.1864 44.1834L81.3951 43.592L81.4821 43.0355C81.3777 42.7224 81.1458 42.4731 80.7864 42.2876L80.4559 42.1833L80.0907 42.0789H80.0211C79.8936 42.0789 79.5168 42.0325 78.8906 41.9398L78.3167 41.8876L77.7776 41.9224C77.4645 41.934 77.0819 42.0383 76.6297 42.2354L76.0731 42.3746C75.876 42.4557 75.5572 42.5717 75.1166 42.7224C74.7919 42.9195 74.5136 43.0471 74.2817 43.105C74.0614 43.163 73.4933 43.3137 72.5773 43.5572L72.1251 43.4355C71.9164 43.3659 71.8121 43.2094 71.8121 42.9659C71.8468 42.676 72.4034 42.3166 73.4817 41.8876L73.8991 41.7832C74.0846 41.6673 74.4499 41.5282 74.9948 41.3658L77.5167 40.131C77.9109 39.8875 78.2413 39.6614 78.508 39.4527C78.7283 39.3368 78.9312 39.2034 79.1168 39.0527C79.6269 38.7628 80.0791 38.4729 80.4733 38.1831C80.74 38.0555 81.0647 37.8526 81.4473 37.5744C81.8183 37.2729 82.1662 37.0178 82.4908 36.8091C82.6995 36.6468 82.8908 36.4902 83.0648 36.3395C83.2387 36.1772 83.4184 36.0091 83.6039 35.8351C84.0561 35.5221 84.317 35.3134 84.3866 35.209C84.4561 35.1047 84.6185 34.925 84.8735 34.6699L85.1866 34.2698L85.604 33.7655C85.9519 33.2901 85.8997 32.9191 85.4475 32.6524C85.1344 32.5248 84.8561 32.4611 84.6127 32.4611C84.3808 32.4611 84.1141 32.4785 83.8126 32.5132C83.5228 32.548 83.0937 32.6872 82.5256 32.9307C81.9691 33.1741 81.5864 33.3481 81.3777 33.4524C81.1806 33.5452 80.9197 33.6437 80.5951 33.7481C80.3284 33.9104 79.9574 34.1075 79.482 34.3394L79.1168 34.6699L78.8906 34.5307V34.6003L78.9602 34.8786C78.6008 34.9945 78.2935 35.1742 78.0384 35.4177C77.6558 35.7888 77.3312 36.1308 77.0645 36.4439L76.2992 37.2439L75.6905 37.8874C75.2151 38.3512 74.931 38.7628 74.8383 39.1222L74.1078 39.9049L73.2904 40.8441L72.9426 41.2615C72.328 41.9572 71.7715 42.6297 71.2729 43.279C70.7743 43.9167 70.096 44.7225 69.238 45.6965C68.4148 46.7632 67.6843 47.627 67.0466 48.2879C66.4669 48.8213 65.9393 49.3778 65.4639 49.9575C65.0813 50.3286 64.5885 50.7344 63.9856 51.175L63.2378 51.8533C62.9363 52.1547 62.6696 52.4272 62.4377 52.6707C62.1826 52.8214 61.9681 52.9606 61.7942 53.0881C61.5971 53.2852 61.313 53.3664 60.942 53.3316C60.7217 53.1577 60.5999 52.9664 60.5768 52.7577C60.5536 52.549 60.571 52.3287 60.6289 52.0968C60.6869 51.8533 60.913 51.2851 61.3072 50.3923C61.7014 49.4879 61.9797 48.9198 62.142 48.6879C62.316 48.456 62.6464 48.0212 63.1334 47.3835L64.1074 46.2182L65.4987 44.8443C65.8929 44.2877 66.3625 43.708 66.9075 43.105C67.3713 42.5833 67.6901 42.2412 67.8641 42.0789C68.0496 41.905 68.2061 41.7253 68.3336 41.5398C68.4728 41.3426 68.6699 41.0876 68.925 40.7745C69.1801 40.4498 69.9221 39.76 71.1512 38.7048L72.4382 37.7135L73.36 37.0004L74.0035 36.3743C74.4325 36.1192 74.7513 35.8931 74.96 35.696C75.1687 35.4989 75.3485 35.325 75.4992 35.1742C75.6499 35.0119 76.1079 34.6467 76.8732 34.0785C77.6384 33.3365 78.1486 32.7567 78.4037 32.3393L79.7429 30.9827ZM64.4726 47.5922L63.6552 48.7053L62.1768 50.8445C61.9333 51.3083 61.9507 51.4533 62.229 51.2793C62.5073 51.1054 62.8841 50.7228 63.3595 50.1315C66.4205 46.827 70.2584 42.5485 74.8731 37.2961L69.2902 42.4789L67.9684 43.8181L65.6726 46.253L64.4726 47.5922ZM89.0476 43.7659C90.0332 43.3369 91.0014 43.2036 91.9521 43.3659C92.9029 43.5167 93.3841 44.1544 93.3957 45.2791C93.3957 46.8675 90.2999 47.998 84.1083 48.6705C82.8097 49.0416 82.172 49.4937 82.1952 50.0271C82.2299 50.5605 82.4676 50.8851 82.9082 51.0011C83.3604 51.1054 83.8358 51.1808 84.3344 51.2272C84.8446 51.2619 86.7519 50.9547 90.0564 50.3054C93.3609 49.6445 94.99 49.4184 94.9436 49.6271C94.9088 49.8242 93.3435 50.3228 90.2477 51.1228C87.1635 51.9113 84.6358 52.2301 82.6647 52.0794C81.3429 51.7083 80.8154 50.9605 81.0821 49.8358L81.2212 49.0531H80.0559C79.9632 48.7749 80.1603 48.5198 80.6473 48.2879C81.1458 48.0444 83.946 46.5371 89.0476 43.7659ZM87.0128 46.0269C83.4068 47.569 83.5807 47.9632 87.5345 47.2096C90.7231 46.4211 92.3174 45.7428 92.3174 45.1747C92.3174 44.6066 91.6217 44.3979 90.2303 44.5486L87.0128 46.0269ZM124.162 20.9649C124.846 20.5359 125.635 20.9243 126.528 22.1302C126.783 22.7447 126.649 23.0056 126.128 22.9128L124.562 22.1302L109.97 37.3656L102.874 44.7921C104.973 44.7921 106.04 45.1051 106.075 45.7313C106.202 46.1255 106.069 46.5487 105.675 47.0009C105.28 47.4531 104.874 47.8647 104.457 48.2357C104.04 48.6068 103.773 48.8908 103.657 49.0879C108.04 47.5342 109.75 47.2734 108.788 48.3053C104.741 50.0677 102.428 51.0416 101.848 51.2272C101.28 51.4127 100.741 51.517 100.231 51.5402C99.7322 51.5634 99.5583 51.2677 99.709 50.6532C103.674 47.5574 104.857 46.1255 103.257 46.3574C100.579 46.3574 98.0046 47.7024 95.5349 50.3923C93.0652 53.0823 91.4304 54.7809 90.6303 55.4882C89.8303 56.1839 87.1287 58.2014 82.5256 61.5407C80.4849 62.8973 78.4037 63.9118 76.2818 64.5843C74.1484 65.2684 72.6005 65.6858 71.6381 65.8365C70.6642 65.9989 69.783 66.0221 68.9945 65.9061C68.1945 65.8018 67.6264 65.3901 67.2901 64.6713C66.9539 63.9524 67.0582 63.077 67.6032 62.0451C68.1365 61.0131 68.9829 60.0797 70.1424 59.2449C75.6267 55.1984 81.9343 51.6852 89.065 48.7053L90.8043 48.0792C97.7843 46.4675 101.906 44.5254 103.17 42.2528L103.553 41.7832C108.225 37.2381 113.588 31.748 119.64 25.3129L124.162 20.9649ZM69.7076 64.1321C69.8584 64.4336 70.5424 64.5089 71.7599 64.3582L75.6905 63.1929C80.1081 61.8248 84.5837 59.0652 89.1172 54.9143C93.6392 50.7634 95.819 48.6125 95.6567 48.4618C95.4943 48.2995 95.2682 48.2473 94.9784 48.3053C90.3521 48.8502 84.3054 51.5866 76.8384 56.5144C73.302 58.4275 70.9367 60.4798 69.7424 62.6712C69.5569 63.3437 69.5453 63.8306 69.7076 64.1321ZM119.379 43.2964C121.954 42.8905 123.304 43.3659 123.432 44.7225C123.78 45.8936 121.896 47.4647 117.779 49.4358C113.663 51.4069 111.194 52.3866 110.37 52.375C109.547 52.3634 109.014 52.2185 108.77 51.9402C108.538 51.6504 108.486 51.1286 108.614 50.3749C108.741 49.6213 109.924 48.3575 112.162 46.5835C114.4 44.7979 116.805 43.7022 119.379 43.2964ZM110.683 49.401C109.675 50.6184 109.959 51.0938 111.536 50.8271C113.124 50.5605 116.353 48.972 121.223 46.0617L121.588 45.7313C122.064 44.9892 121.687 44.537 120.458 44.3747C119.229 44.2123 117.542 44.7051 115.397 45.853C113.263 46.9893 111.692 48.1719 110.683 49.401ZM135.728 43.4529C136.401 43.1978 136.806 43.2616 136.946 43.6442C137.085 44.0152 135.056 46.2124 130.858 50.2358C130.696 50.7228 130.957 50.8735 131.641 50.688C134.54 49.714 136.314 49.1633 136.963 49.0358C137.612 48.8966 137.937 48.9836 137.937 49.2966C137.775 49.8416 136.482 50.5257 134.058 51.3489C131.635 52.1605 130.122 52.4214 129.519 52.1315C128.916 51.8301 128.835 51.1982 129.276 50.2358L130.458 48.3575L125.971 47.8531C124.881 48.4212 124.006 49.0995 123.345 49.888C122.684 50.6764 122.174 51.0996 121.814 51.1576C121.467 51.2156 121.333 50.9083 121.414 50.2358C122.458 48.8444 123.983 47.3371 125.988 45.7139C128.006 44.079 129.426 43.192 130.25 43.0529C131.084 42.9137 131.096 43.3369 130.284 44.3225C129.832 44.6819 129.305 45.0588 128.702 45.453L127.467 46.4443L129.276 46.9835C131.108 47.2154 133.258 46.0385 135.728 43.4529ZM152.32 43.3833C153.155 43.1166 153.509 43.4413 153.381 44.3573C149.648 47.2212 147.845 48.827 147.972 49.1749C147.636 49.801 147.798 50.1836 148.459 50.3228C149.688 50.1604 151.155 49.6619 152.859 48.827C154.575 47.9806 155.358 47.7777 155.207 48.2183C154.801 49.0763 153.387 49.9923 150.964 50.9663C148.552 51.9286 147.155 52.1779 146.772 51.7141C146.389 51.2504 146.302 50.2474 146.511 48.7053L140.337 51.5924C139.572 51.8011 138.922 51.8243 138.389 51.662C137.867 51.488 137.676 50.9837 137.815 50.1488C140.215 46.4849 141.914 44.4848 142.911 44.1486C143.908 43.8007 144.146 44.0268 143.624 44.8269C140.54 47.9806 139.091 49.7836 139.276 50.2358C139.473 50.688 141.056 50.1257 144.024 48.5488C146.992 46.9603 149.758 45.2385 152.32 43.3833ZM162.616 43.3833C163.266 43.2558 163.492 43.5167 163.295 44.166L160.547 46.9487H160.894C163.608 45.6269 165.787 44.966 167.434 44.966C167.863 45.0704 167.973 45.3312 167.764 45.7486C162.268 47.4415 159.52 48.8908 159.52 50.0967C159.602 50.4329 159.863 50.6068 160.303 50.6184C163.051 50.5373 166.112 49.9691 169.486 48.914C170.101 48.8676 170.217 49.1343 169.834 49.714C167.956 50.9431 164.634 51.7315 159.868 52.0794C158.72 51.917 158.147 51.1286 158.147 49.714L155.399 50.8967C155.132 50.746 155.016 50.4793 155.051 50.0967L162.616 43.3833ZM183.835 43.3833C184.669 43.1166 185.023 43.4413 184.896 44.3573C181.162 47.2212 179.359 48.827 179.487 49.1749C179.15 49.801 179.313 50.1836 179.974 50.3228C181.203 50.1604 182.669 49.6619 184.374 48.827C186.09 47.9806 186.872 47.7777 186.722 48.2183C186.316 49.0763 184.901 49.9923 182.478 50.9663C180.066 51.9286 178.669 52.1779 178.287 51.7141C177.904 51.2504 177.817 50.2474 178.026 48.7053L171.852 51.5924C171.086 51.8011 170.437 51.8243 169.904 51.662C169.382 51.488 169.191 50.9837 169.33 50.1488C171.73 46.4849 173.428 44.4848 174.426 44.1486C175.423 43.8007 175.66 44.0268 175.139 44.8269C172.054 47.9806 170.605 49.7836 170.791 50.2358C170.988 50.688 172.57 50.1257 175.539 48.5488C178.507 46.9603 181.272 45.2385 183.835 43.3833Z"/></svg></figcaption>
       </figure>
     </div>
@@ -184,11 +183,334 @@ document.documentElement.classList.add('js');
   </div>
 </section>
 
-<!-- Следующий блок: пока пустой, на него уходим с зелёного через бежевую «шторку» -->
-<section class="after" aria-hidden="true"></section>
+<!-- Strategic Investment Projects: список проектов (тексты описаний — заглушки до текстов клиента) -->
+<section class="invest" id="investments" aria-labelledby="invest-title">
+  <header class="invest__head">
+    <p class="kicker" data-reveal data-i18n="invest.eyebrow">Investments</p>
+    <h2 class="invest__title" id="invest-title"><span data-split data-reveal="split" data-i18n="invest.title">Strategic Investment Projects</span></h2>
+  </header>
+  <!-- projects:start -->
+  <div class="pcards">
+    <article class="pcard pcard--v3 pcard--feature" data-reveal style="--d: 0ms">
+      <div class="pcard__img"><img src="assets/projects/01.jpg" alt="" loading="lazy"><p class="ptag"><span>Private Equity</span><span>&amp; Industrial Investments</span></p></div>
+      <h3 class="pcard__name">GIIG Fund<sup>01</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="GIIG Fund"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3 pcard--feature" data-reveal style="--d: 90ms">
+      <div class="pcard__img"><img src="assets/projects/02.jpg" alt="" loading="lazy"><p class="ptag"><span>Real Estate</span><span>&amp; Development Investments</span></p></div>
+      <h3 class="pcard__name">Wellnester Fund<sup>02</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Wellnester Fund"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 0ms">
+      <div class="pcard__img"><img src="assets/projects/03.jpg" alt="" loading="lazy"><p class="ptag"><span>Global Private</span><span>Markets</span></p></div>
+      <h3 class="pcard__name">Sortzaile Fund<sup>03</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Sortzaile Fund"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 90ms">
+      <div class="pcard__img"><img src="assets/projects/04.jpg" alt="" loading="lazy"><p class="ptag"><span>Private Aviation</span><span>&amp; Airport Infrastructure</span></p></div>
+      <h3 class="pcard__name">Costa del Sol Private Jet Airport &amp; Aviation Hub<sup>04</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Costa del Sol Private Jet Airport &amp; Aviation Hub"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 180ms">
+      <div class="pcard__img"><img src="assets/projects/05.jpg" alt="" loading="lazy"><p class="ptag"><span>Hospitality Ownership</span><span>&amp; Development</span></p></div>
+      <h3 class="pcard__name">Hotel Group<sup>05</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Hotel Group"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 0ms">
+      <div class="pcard__img"><img src="assets/projects/06.jpg" alt="" loading="lazy"><p class="ptag"><span>Gastronomy</span><span>&amp; Hospitality</span></p></div>
+      <h3 class="pcard__name">Restaurant Group<sup>06</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Restaurant Group"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 90ms">
+      <div class="pcard__img"><img src="assets/projects/07.jpg" alt="" loading="lazy"><p class="ptag"><span>Commercial</span><span>Real Estate</span></p></div>
+      <h3 class="pcard__name">Business Centers<sup>07</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Business Centers"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 180ms">
+      <div class="pcard__img"><img src="assets/projects/08.jpg" alt="" loading="lazy"><p class="ptag"><span>Industrial</span><span>Food Production</span></p></div>
+      <h3 class="pcard__name">Food &amp; Beverage Manufacturing<sup>08</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Food &amp; Beverage Manufacturing"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 0ms">
+      <div class="pcard__img"><img src="assets/projects/09.jpg" alt="" loading="lazy"><p class="ptag"><span>Renewable Energy</span><span>&amp; Infrastructure</span></p></div>
+      <h3 class="pcard__name">Solar &amp; Energy Projects<sup>09</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Solar &amp; Energy Projects"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 90ms">
+      <div class="pcard__img"><img src="assets/projects/10.jpg" alt="" loading="lazy"><p class="ptag"><span>Automated</span><span>Retail</span></p></div>
+      <h3 class="pcard__name">Automated Vending Café<sup>10</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Automated Vending Café"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 180ms">
+      <div class="pcard__img"><img src="assets/projects/11.jpg" alt="" loading="lazy"><p class="ptag"><span>Private</span><span>Members’ Spaces</span></p></div>
+      <h3 class="pcard__name">Private Lounges<sup>11</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Private Lounges"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 0ms">
+      <div class="pcard__img"><img src="assets/projects/12.jpg" alt="" loading="lazy"><p class="ptag"><span>Real Estate</span><span>Development</span></p></div>
+      <h3 class="pcard__name">Tbilisi Real Estate Project<sup>12</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Tbilisi Real Estate Project"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 90ms">
+      <div class="pcard__img"><img src="assets/projects/13.jpg" alt="" loading="lazy"><p class="ptag"><span>Land</span><span>&amp; Property Development</span></p></div>
+      <h3 class="pcard__name">Finca Project<sup>13</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Finca Project"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+    <article class="pcard pcard--v3" data-reveal style="--d: 180ms">
+      <div class="pcard__img"><img src="assets/projects/14.jpg" alt="" loading="lazy"><p class="ptag"><span>Infrastructure</span><span>Development</span></p></div>
+      <h3 class="pcard__name">Kyiv Centre<sup>14</sup></h3>
+      <p class="pcard__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="more pcard__more" href="#invest-form" data-project="Kyiv Centre"><span data-i18n="invest.more">Request details</span><svg class="more__arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </article>
+  </div>
+  <!-- projects:end -->
+</section>
 
-<script src="i18n.js"></script>
-<script src="script.js"></script>
-<script src="ventures.js"></script>
+<!-- Форма заявки на инвестирование (пока не подключена к отправке) -->
+<section class="invest-form" id="invest-form" aria-labelledby="form-title">
+  <div class="fstairs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="fx-bg" aria-hidden="true"><span class="fx-glow"></span><span class="fx-grain"></span></div>
+  <div class="invest-form__intro">
+    <p class="kicker kicker--light" data-reveal data-i18n="form.eyebrow">Invest</p>
+    <h2 class="invest-form__title" id="form-title" data-split data-reveal="split" data-i18n="form.title">Interested in investing in one of the projects?</h2>
+    <p class="invest-form__text" data-reveal style="--d: 150ms" data-i18n="form.text">Leave a request and we will get back to you with details, terms and the next steps.</p>
+  </div>
+  <form class="form" novalidate data-reveal style="--d: 200ms">
+    <label class="field"><span class="field__label" data-i18n="form.name">Name</span><input class="field__input" name="name" autocomplete="name" required></label>
+    <label class="field"><span class="field__label" data-i18n="form.email">Email</span><input class="field__input" type="email" name="email" autocomplete="email" required></label>
+    <label class="field"><span class="field__label" data-i18n="form.phone">Phone number</span><input class="field__input" type="tel" name="phone" autocomplete="tel" inputmode="tel"></label>
+    <div class="field"><span class="field__label" id="lbl-project" data-i18n="form.project">Project</span>
+      <select class="field__input" name="project" required data-select aria-labelledby="lbl-project">
+        <option value="" data-i18n="form.choose">Choose a project</option>
+            <option>GIIG Fund</option>
+            <option>Wellnester Fund</option>
+            <option>Sortzaile Fund</option>
+            <option>Costa del Sol Private Jet Airport &amp; Aviation Hub</option>
+            <option>Hotel Group</option>
+            <option>Restaurant Group</option>
+            <option>Business Centers</option>
+            <option>Food &amp; Beverage Manufacturing</option>
+            <option>Solar &amp; Energy Projects</option>
+            <option>Automated Vending Café</option>
+            <option>Private Lounges</option>
+            <option>Tbilisi Real Estate Project</option>
+            <option>Finca Project</option>
+            <option>Kyiv Centre</option>
+        <option data-i18n="form.undecided">Not decided yet</option>
+      </select>
+    </div>
+    <fieldset class="field field--wide chips">
+      <legend class="field__label" data-i18n="form.ticket">Planned investment</legend>
+      <div class="chips__row">
+        <label class="chip"><input type="radio" name="ticket" value="€50k – €250k"><span>€50k – €250k</span></label>
+        <label class="chip"><input type="radio" name="ticket" value="€250k – €1M"><span>€250k – €1M</span></label>
+        <label class="chip"><input type="radio" name="ticket" value="€1M – €5M"><span>€1M – €5M</span></label>
+        <label class="chip"><input type="radio" name="ticket" value="€5M+"><span>€5M+</span></label>
+      </div>
+    </fieldset>
+    <label class="field field--wide"><span class="field__label" data-i18n="form.message">Message</span><textarea class="field__input" name="message" rows="3"></textarea></label>
+    <label class="check field--wide"><input type="checkbox" name="consent" required><span data-i18n="form.consent">I agree to the processing of my personal data to handle this request.</span></label>
+    <div class="form__foot field--wide">
+      <button class="pill pill--light form__submit" type="submit"><span data-i18n="form.submit">Send request</span><svg class="pill__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="form__status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="form__note field--wide" data-i18n="form.note">The information on this website is for introductory purposes only and does not constitute an offer or a solicitation to invest. Project statuses and terms are confirmed individually.</p>
+  </form>
+</section>
+
+<!-- Intellectual Property: три отдельные услуги -->
+<section class="ip" id="intellectual-property" aria-labelledby="ip-title">
+  <header class="ip__intro">
+    <p class="kicker" data-reveal data-i18n="ip.eyebrow">Knowledge</p>
+    <h2 class="ip__big" id="ip-title">
+      <span class="ip__line ip__line--a"><span data-split data-reveal="split" data-i18n="ip.big1">Learning —</span></span>
+      <span class="ip__line ip__line--b"><span data-split data-reveal="split" style="--d: 150ms" data-i18n="ip.big2">with Vyeronika</span></span>
+    </h2>
+    <p class="roles ip__roles" data-reveal aria-label="Media, Mentorship &amp; Book" data-i18n-attr="aria-label:ip.rAria">
+      <span class="roles__line ip__roles-1" data-roll data-i18n="ip.r1" style="--d: 150ms">Media,</span>
+      <span class="roles__line ip__roles-2" data-roll data-i18n="ip.r2" style="--d: 230ms">Mentorship</span>
+      <span class="roles__line ip__roles-last" data-roll data-i18n="ip.r3" style="--d: 310ms">&amp; <em>Book</em></span>
+    </p>
+  </header>
+  <!-- Три направления строками: слева текст, справа при наведении всплывает превью (на телефоне — под текстом) -->
+  <div class="offers">
+    <article class="offer" data-reveal>
+      <div class="offer__body">
+        <h3 class="offer__title" data-i18n="ip.c.title">Private media channel</h3>
+        <p class="offer__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        <ul class="offer__list">
+          <li data-i18n="ip.c.1">Insights on business and capital</li>
+          <li data-i18n="ip.c.2">Announcements of events and projects</li>
+          <li data-i18n="ip.c.3">Materials before anyone else</li>
+        </ul>
+        <!-- Ссылка на страницу оплаты подписки — заглушка -->
+        <a class="pill pill--bright offer__cta" href="#"><span data-i18n="ip.c.cta">Subscribe</span><svg class="pill__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <!-- Заглушка: что будет в канале — видеосообщения-кружочки, видео, посты -->
+      <div class="offer__preview offer__preview--media" aria-hidden="true">
+        <figure class="mprev mprev--video">
+          <div class="mprev__thumb"><img src="assets/hero-mobile.png" alt="" loading="lazy"><span class="mprev__play"></span><span class="mprev__time">12:48</span></div>
+          <figcaption><b>[Video title]</b><small data-i18n="ip.c.pv">Video · Episode 12</small></figcaption>
+        </figure>
+        <figure class="mprev mprev--post">
+          <div class="mprev__head"><span class="feed__ava">V</span><span><b>Vyeronika Gamyeva</b><small data-i18n="ip.c.pp">Telegram post</small></span></div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p>
+        </figure>
+        <figure class="mprev mprev--circle">
+          <div class="mprev__round"><img src="assets/photo-wing-chair.png" alt="" loading="lazy"><span class="mprev__play"></span></div>
+          <figcaption data-i18n="ip.c.pc">Video message · 0:42</figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="offer" data-reveal>
+      <div class="offer__body">
+        <h3 class="offer__title" data-i18n="ip.m.title">Personal mentorship</h3>
+        <p class="offer__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        <ul class="offer__list">
+          <li data-i18n="ip.m.1">One-to-one sessions</li>
+          <li data-i18n="ip.m.2">Strategy for business, capital and life</li>
+          <li data-i18n="ip.m.3">Support between sessions</li>
+        </ul>
+        <button class="pill pill--bright offer__cta" type="button" data-dialog="mentor"><span data-i18n="ip.m.cta">Apply for mentorship</span><svg class="pill__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="offer__preview" aria-hidden="true">
+        <div class="offer__card offer__card--photo"><img src="assets/photo-mentor.jpg" alt="" loading="lazy"></div>
+      </div>
+    </article>
+    <article class="offer" data-reveal>
+      <div class="offer__body">
+        <h3 class="offer__title" data-i18n="ip.b.title">The book</h3>
+        <p class="offer__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        <ul class="offer__list">
+          <li data-i18n="ip.b.1">Printed and digital edition</li>
+          <li data-i18n="ip.b.2">Author’s methodology and cases</li>
+          <li data-i18n="ip.b.3">Signed copies on request</li>
+        </ul>
+        <!-- Ссылка на страницу оплаты книги — заглушка -->
+        <a class="pill pill--bright offer__cta" href="#"><span data-i18n="ip.b.cta">Buy the book</span><svg class="pill__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <!-- Книга объёмом: медленно поворачивается на 360° -->
+      <div class="offer__preview offer__preview--book" aria-hidden="true">
+        <div class="book3d">
+          <div class="book3d__box">
+            <div class="book3d__face book3d__front"><img src="assets/hero-mobile.png" alt="" loading="lazy"><span class="book__title">[Book title]</span><span class="book__author">Vyeronika Gamyeva</span></div>
+            <div class="book3d__face book3d__back"><span class="book3d__blurb">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</span><span class="book__author">Vyeronika Gamyeva</span></div>
+            <div class="book3d__face book3d__spine"><span>[Book title] · Vyeronika Gamyeva</span></div>
+            <div class="book3d__face book3d__pages"></div>
+            <div class="book3d__face book3d__top"></div>
+            <div class="book3d__face book3d__bottom"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="fx-bg" aria-hidden="true"><span class="fx-glow"></span><span class="fx-grain"></span></div>
+  <div class="footer__top">
+    <div class="footer__about">
+      <p class="footer__brand">Vyeronika <em>Gamyeva</em></p>
+      <p class="footer__tag" data-i18n="foot.tag">Entrepreneur, investor and founder of a global ecosystem of businesses.</p>
+      <button class="pill pill--light footer__cta" type="button" data-dialog="contact"><span data-i18n="foot.cta">Get in touch</span><svg class="pill__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <nav aria-labelledby="foot-nav">
+      <p class="footer__h" id="foot-nav" data-i18n="foot.nav">Navigation</p>
+      <ul class="footer__list">
+        <li><a href="#about" data-i18n="nav.about">About me</a></li>
+        <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+        <li><a href="#investments" data-i18n="nav.investments">Investments</a></li>
+        <li><a href="#intellectual-property" data-i18n="nav.ip">Knowledge</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer__h" data-i18n="foot.contact">Contact</p>
+      <ul class="footer__list">
+        <li><a href="#">[email]</a></li>
+        <li><a href="#">[phone]</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__h" data-i18n="foot.follow">Follow</p>
+      <ul class="footer__list">
+        <li><a href="#">Telegram</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p>© 2026 Vyeronika Gamyeva</p>
+    <div class="footer__legal">
+      <a href="#" data-i18n="foot.privacy">Privacy policy</a>
+      <a class="footer__up" href="#home"><span data-i18n="foot.up">Back to top</span> ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Заявка на наставничество: четыре шага-«папки» -->
+<dialog class="sheet" id="dlg-mentor" aria-labelledby="mentor-title">
+  <div class="fx-bg" aria-hidden="true"><span class="fx-glow"></span><span class="fx-grain"></span></div>
+  <div class="sheet__in">
+    <button class="sheet__close" type="button" data-close aria-label="Close" data-i18n-attr="aria-label:dlg.close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+    <p class="kicker kicker--light" data-i18n="ip.m.kind">Mentorship</p>
+    <h2 class="sheet__title" id="mentor-title" tabindex="-1" data-i18n="m.title">Apply for mentorship</h2>
+    <p class="sheet__text" data-i18n="m.text">Four short steps. We will read your application and get back to you to arrange an introductory call.</p>
+    <form class="form form--steps" novalidate>
+      <div class="tabs" role="tablist" aria-label="Steps" data-i18n-attr="aria-label:m.steps"><button class="tab" type="button" role="tab" id="m-tab1" aria-controls="m-step1" aria-selected="true" tabindex="0"><span class="tab__num">01</span><span class="tab__label" data-i18n="m.s1">About you</span></button><button class="tab" type="button" role="tab" id="m-tab2" aria-controls="m-step2" aria-selected="false" tabindex="-1"><span class="tab__num">02</span><span class="tab__label" data-i18n="m.s2">Your business</span></button><button class="tab" type="button" role="tab" id="m-tab3" aria-controls="m-step3" aria-selected="false" tabindex="-1"><span class="tab__num">03</span><span class="tab__label" data-i18n="m.s3">Goals</span></button><button class="tab" type="button" role="tab" id="m-tab4" aria-controls="m-step4" aria-selected="false" tabindex="-1"><span class="tab__num">04</span><span class="tab__label" data-i18n="m.s4">Format</span></button></div>
+      <div class="folder"><div class="step" id="m-step1" role="tabpanel" aria-labelledby="m-tab1"><label class="field"><span class="field__label" data-i18n="form.name">Name</span><input class="field__input" name="name" autocomplete="name" required></label><label class="field"><span class="field__label" data-i18n="form.email">Email</span><input class="field__input" type="email" name="email" autocomplete="email" required></label><label class="field"><span class="field__label" data-i18n="form.phone">Phone number</span><input class="field__input" type="tel" name="phone" autocomplete="tel"></label><label class="field"><span class="field__label" data-i18n="m.city">City / country</span><input class="field__input" name="city" autocomplete="address-level2"></label></div><div class="step" id="m-step2" role="tabpanel" aria-labelledby="m-tab2" hidden><fieldset class="field field--wide chips"><legend class="field__label" data-i18n="m.role">Your role</legend><div class="chips__row"><label class="chip"><input type="radio" name="role" value="Founder"><span data-i18n="m.r1">Founder</span></label><label class="chip"><input type="radio" name="role" value="Business owner"><span data-i18n="m.r2">Business owner</span></label><label class="chip"><input type="radio" name="role" value="Executive"><span data-i18n="m.r3">Executive</span></label><label class="chip"><input type="radio" name="role" value="Investor"><span data-i18n="m.r4">Investor</span></label><label class="chip"><input type="radio" name="role" value="Other"><span data-i18n="m.r5">Other</span></label></div></fieldset><fieldset class="field field--wide chips"><legend class="field__label" data-i18n="m.stage">Business stage</legend><div class="chips__row"><label class="chip"><input type="radio" name="stage" value="Idea"><span data-i18n="m.st1">Idea</span></label><label class="chip"><input type="radio" name="stage" value="Start-up"><span data-i18n="m.st2">Start-up</span></label><label class="chip"><input type="radio" name="stage" value="Growing"><span data-i18n="m.st3">Growing</span></label><label class="chip"><input type="radio" name="stage" value="Established"><span data-i18n="m.st4">Established</span></label></div></fieldset><label class="field field--wide"><span class="field__label" data-i18n="m.industry">Industry</span><input class="field__input" name="industry"></label></div><div class="step" id="m-step3" role="tabpanel" aria-labelledby="m-tab3" hidden><fieldset class="field field--wide chips"><legend class="field__label" data-i18n="m.focus">What to focus on</legend><div class="chips__row"><label class="chip"><input type="checkbox" name="focus" value="Business strategy"><span data-i18n="m.f1">Business strategy</span></label><label class="chip"><input type="checkbox" name="focus" value="Capital & investments"><span data-i18n="m.f2">Capital & investments</span></label><label class="chip"><input type="checkbox" name="focus" value="Leadership"><span data-i18n="m.f3">Leadership</span></label><label class="chip"><input type="checkbox" name="focus" value="Personal growth"><span data-i18n="m.f4">Personal growth</span></label><label class="chip"><input type="checkbox" name="focus" value="Life balance"><span data-i18n="m.f5">Life balance</span></label></div></fieldset><label class="field field--wide"><span class="field__label" data-i18n="m.goal">What would you like to achieve?</span><textarea class="field__input" name="goal" rows="3" required></textarea></label></div><div class="step" id="m-step4" role="tabpanel" aria-labelledby="m-tab4" hidden><fieldset class="field field--wide chips"><legend class="field__label" data-i18n="m.format">Format</legend><div class="chips__row"><label class="chip"><input type="radio" name="format" value="Online"><span data-i18n="m.fo1">Online</span></label><label class="chip"><input type="radio" name="format" value="In person"><span data-i18n="m.fo2">In person</span></label><label class="chip"><input type="radio" name="format" value="Both"><span data-i18n="m.fo3">Both</span></label></div></fieldset><fieldset class="field field--wide chips"><legend class="field__label" data-i18n="m.freq">How often</legend><div class="chips__row"><label class="chip"><input type="radio" name="freq" value="Weekly"><span data-i18n="m.fr1">Weekly</span></label><label class="chip"><input type="radio" name="freq" value="Twice a month"><span data-i18n="m.fr2">Twice a month</span></label><label class="chip"><input type="radio" name="freq" value="Monthly"><span data-i18n="m.fr3">Monthly</span></label></div></fieldset><fieldset class="field field--wide chips"><legend class="field__label" data-i18n="m.start">When to start</legend><div class="chips__row"><label class="chip"><input type="radio" name="start" value="As soon as possible"><span data-i18n="m.sa1">As soon as possible</span></label><label class="chip"><input type="radio" name="start" value="Within a month"><span data-i18n="m.sa2">Within a month</span></label><label class="chip"><input type="radio" name="start" value="Later"><span data-i18n="m.sa3">Later</span></label></div></fieldset><label class="check field--wide"><input type="checkbox" name="consent" required><span data-i18n="form.consent">I agree to the processing of my personal data to handle this request.</span></label></div></div>
+      <div class="form__foot">
+        <button class="pill pill--ghost" type="button" data-prev hidden><span data-i18n="m.back">Back</span></button>
+        <button class="pill pill--light" type="button" data-next><span data-i18n="m.next">Next</span><svg class="pill__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="pill pill--light form__submit" type="submit" hidden><span data-i18n="m.send">Send application</span><svg class="pill__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Get in touch: общая форма связи -->
+<dialog class="sheet" id="dlg-contact" aria-labelledby="contact-title">
+  <div class="fx-bg" aria-hidden="true"><span class="fx-glow"></span><span class="fx-grain"></span></div>
+  <div class="sheet__in">
+    <button class="sheet__close" type="button" data-close aria-label="Close" data-i18n-attr="aria-label:dlg.close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+    <p class="kicker kicker--light" data-i18n="nav.contact">Contact</p>
+    <h2 class="sheet__title" id="contact-title" tabindex="-1" data-i18n="foot.cta">Get in touch</h2>
+    <p class="sheet__text" data-i18n="c.text">Write to us about cooperation, media or any other question — we will reply within a few working days.</p>
+    <form class="form" novalidate>
+      <label class="field"><span class="field__label" data-i18n="form.name">Name</span><input class="field__input" name="name" autocomplete="name" required></label>
+      <label class="field"><span class="field__label" data-i18n="form.email">Email</span><input class="field__input" type="email" name="email" autocomplete="email" required></label>
+      <label class="field field--wide"><span class="field__label" data-i18n="form.phone">Phone number</span><input class="field__input" type="tel" name="phone" autocomplete="tel"></label>
+      <fieldset class="field field--wide chips"><legend class="field__label" data-i18n="c.topic">Topic</legend><div class="chips__row"><label class="chip"><input type="radio" name="topic" value="Investments"><span data-i18n="c.t1">Investments</span></label><label class="chip"><input type="radio" name="topic" value="Mentorship"><span data-i18n="c.t2">Mentorship</span></label><label class="chip"><input type="radio" name="topic" value="Media & press"><span data-i18n="c.t3">Media & press</span></label><label class="chip"><input type="radio" name="topic" value="Partnership"><span data-i18n="c.t4">Partnership</span></label><label class="chip"><input type="radio" name="topic" value="Other"><span data-i18n="c.t5">Other</span></label></div></fieldset>
+      <label class="field field--wide"><span class="field__label" data-i18n="form.message">Message</span><textarea class="field__input" name="message" rows="3" required></textarea></label>
+      <label class="check field--wide"><input type="checkbox" name="consent" required><span data-i18n="form.consent">I agree to the processing of my personal data to handle this request.</span></label>
+      <div class="form__foot field--wide">
+        <button class="pill pill--light form__submit" type="submit"><span data-i18n="form.send">Send message</span><svg class="pill__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Закреплённая кнопка: видна, пока смотрим список проектов; ведёт к форме -->
+<a class="invest-cta" href="#invest-form" hidden><span data-i18n="invest.cta">Invest in a project</span><svg class="pill__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<script src="i18n.js?v=1798555402"></script>
+<script src="script.js?v=1798555402"></script>
+<script src="ventures.js?v=1798555402"></script>
 </body>
 </html>
